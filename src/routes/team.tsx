@@ -9,7 +9,14 @@ import { Users } from "lucide-react";
 export const Route = createFileRoute("/team")({
   component: TeamPage,
   head: () => ({
-    meta: [{ title: "Meet Our Team — RevEngine-IQ" }],
+    meta: [
+      { title: "Meet Our Team — RevEngine-IQ" },
+      {
+        name: "description",
+        content:
+          "Meet Kristie Morgan, Founder & CEO of RevEngine-IQ, and the senior revenue professionals supporting CRM recovery, pipeline acceleration, and outbound execution.",
+      },
+    ],
   }),
 });
 

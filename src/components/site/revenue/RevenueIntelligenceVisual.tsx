@@ -108,7 +108,7 @@ export function RevenueIntelligenceVisual() {
               Dormant opportunities
             </div>
             <div className="mt-2 space-y-2">
-              {["Enterprise SaaS · $84K", "Healthcare · $126K", "Pro Services · $47K"].map(
+              {["Enterprise SaaS · Stalled", "Healthcare · Dormant", "Pro Services · Aging"].map(
                 (opp) => (
                   <div
                     key={opp}

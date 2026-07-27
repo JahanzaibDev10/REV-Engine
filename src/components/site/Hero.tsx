@@ -10,20 +10,21 @@ export function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.3]);
-  const { eyebrow, badge, heading, description, primaryCta, secondaryCta, stats } = HOME_HERO;
+  const { eyebrow, badge, heading, description, supportLine, primaryCta, secondaryCta, stats } =
+    HOME_HERO;
 
   return (
     <section
       ref={ref}
-      className="relative min-h-[100svh] overflow-hidden bg-brand-navy text-white pt-[72px]"
+      className="relative min-h-[100svh] overflow-hidden bg-brand-navy text-white pt-[72px] sm:pt-[80px]"
     >
       <div className="absolute inset-0 -z-0">
         <div className="absolute inset-0 opacity-90 bg-[radial-gradient(1200px_600px_at_15%_-10%,#1a1f5c_0%,transparent_60%),radial-gradient(900px_500px_at_85%_20%,#F47A20_0%,transparent_55%),radial-gradient(1000px_700px_at_50%_110%,#10143A_0%,#0a0d29_70%)]" />
         <div className="absolute inset-0 opacity-[0.18] mix-blend-overlay [background-image:linear-gradient(rgba(255,255,255,0.4)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.4)_1px,transparent_1px)] [background-size:64px_64px]" />
       </div>
 
-      <div className="container-x relative z-10 grid min-h-[calc(100svh-72px)] grid-cols-1 lg:grid-cols-12 items-center gap-12 py-16">
-        <motion.div style={{ y, opacity }} className="lg:col-span-6 flex flex-col">
+      <div className="container-x relative z-10 grid min-h-[calc(100svh-72px)] sm:min-h-[calc(100svh-80px)] grid-cols-1 lg:grid-cols-12 items-center gap-8 sm:gap-10 lg:gap-12 py-10 sm:py-14 lg:py-16">
+        <motion.div style={{ y, opacity }} className="lg:col-span-6 flex flex-col min-w-0">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -61,11 +62,20 @@ export function Hero() {
             {description}
           </motion.p>
 
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.32 }}
+            className="mt-4 max-w-xl text-[13px] font-medium leading-relaxed text-white/55 sm:text-[14px]"
+          >
+            {supportLine}
+          </motion.p>
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 flex flex-wrap gap-2"
+            className="mt-6 flex flex-wrap gap-1.5 sm:gap-2"
           >
             {SPECIALIZATIONS.map((s) => (
               <span

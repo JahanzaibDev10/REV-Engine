@@ -111,52 +111,56 @@ export function HomeSpecializationsStrip() {
 
 export function HomeFounderPreview() {
   return (
-    <section className="relative bg-white py-[clamp(3.5rem,9vw,7rem)]">
-      <div className="container-x grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-        <SectionReveal className="md:col-span-5 order-2 md:order-1">
+    <section className="relative bg-white py-[clamp(3rem,7vw,5.5rem)]">
+      <div className="container-x grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10">
+        <div className="order-2 flex flex-col justify-center md:order-1 md:col-span-7">
           <EyebrowLabel>{FOUNDER.eyebrow}</EyebrowLabel>
-          <h2 className="mt-5 font-display text-[clamp(1.75rem,4.5vw,2.75rem)] font-semibold leading-[1.08] text-brand-navy text-balance">
+          <h2 className="mt-3 font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-[1.12] text-brand-navy text-balance">
             {FOUNDER.heading}
           </h2>
-          <p className="mt-5 text-[15px] leading-relaxed text-brand-ink/75">{FOUNDER.bio[0]}</p>
-          <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+          <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-brand-ink/75 sm:text-[15px]">
+            {FOUNDER.bio[0]}
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <MagneticButton href="/team" variant="primary">
               Meet Kristie <ArrowRight className="h-4 w-4" />
             </MagneticButton>
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-brand-navy/20 px-6 py-3.5 text-[14px] font-semibold text-brand-navy hover:bg-brand-navy hover:text-white transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-brand-navy/20 px-6 py-3 text-[13px] font-semibold text-brand-navy transition-colors hover:bg-brand-navy hover:text-white sm:text-[14px]"
             >
               Book a call
             </Link>
           </div>
-        </SectionReveal>
-        <SectionReveal className="md:col-span-7 order-1 md:order-2" delay={0.1}>
-          <div className="relative mx-auto max-w-sm md:max-w-none">
+        </div>
+
+        <div className="order-1 mx-auto w-full max-w-[16rem] sm:max-w-[18rem] md:order-2 md:col-span-5 md:mx-0 md:max-w-[19rem] lg:max-w-[21rem]">
+          <div className="relative">
             <div
-              className="absolute -inset-3 rounded-3xl bg-brand-orange/15 blur-2xl"
+              className="absolute -inset-2 rounded-2xl bg-brand-orange/12 blur-xl"
               aria-hidden="true"
             />
-            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl ring-1 ring-brand-navy/10 aspect-[4/5] max-h-[28rem] md:max-h-none">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-brand-navy/10">
               <img
                 src={kristiePhoto}
                 alt="Kristie Morgan, Founder and CEO of RevEngine-IQ"
-                width={480}
-                height={600}
+                width={420}
+                height={525}
                 loading="lazy"
-                className="h-full w-full object-cover object-top"
+                decoding="async"
+                className="h-full w-full object-cover object-[center_18%] brightness-[1.02] contrast-[1.08] saturate-[1.05]"
               />
             </div>
-            <div className="absolute -bottom-4 right-2 sm:-bottom-5 sm:-right-4 rounded-2xl bg-brand-navy px-4 py-3 sm:px-5 sm:py-4 text-white shadow-xl">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-white/50">
+            <div className="absolute bottom-2.5 right-2.5 rounded-lg bg-brand-navy px-3 py-2 text-white shadow-lg">
+              <div className="text-[8px] uppercase tracking-[0.14em] text-white/50 sm:text-[9px]">
                 {FOUNDER.title}
               </div>
-              <div className="mt-1 font-display text-base sm:text-lg font-semibold">
+              <div className="mt-0.5 font-display text-[13px] font-semibold sm:text-sm">
                 {FOUNDER.name}
               </div>
             </div>
           </div>
-        </SectionReveal>
+        </div>
       </div>
     </section>
   );
@@ -169,29 +173,29 @@ export function HomeRevenueTeaser() {
         <div className="rounded-2xl sm:rounded-3xl border border-brand-navy/10 bg-white p-6 sm:p-10 lg:p-12 shadow-[0_24px_80px_-40px_rgba(16,20,58,0.25)]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <SectionReveal>
-              <EyebrowLabel>Revenue Intelligence & Recovery</EyebrowLabel>
+              <EyebrowLabel>Find Hidden Revenue</EyebrowLabel>
               <h2 className="mt-5 font-display text-[clamp(1.75rem,4.5vw,2.5rem)] font-semibold leading-[1.08] text-brand-navy text-balance">
                 Your next revenue opportunity may already be inside your CRM.
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-brand-ink/70">
-                Identify dormant opportunities, stalled deals, and hidden account expansion — then
-                recover and accelerate that revenue with a practical plan.
+                Identify dormant opportunities, stalled deals, follow-up gaps, and expansion
+                potential — then recover and accelerate that revenue with a practical plan.
               </p>
             </SectionReveal>
             <SectionReveal delay={0.1} className="flex flex-col sm:flex-row lg:flex-col gap-3">
               <MagneticButton
-                href="/solutions"
+                href="/solutions#revenue-portfolio"
                 variant="primary"
                 className="w-full sm:w-auto lg:w-full justify-center"
               >
-                Explore Revenue Services <ArrowRight className="h-4 w-4" />
+                Explore Our Services <ArrowRight className="h-4 w-4" />
               </MagneticButton>
               <MagneticButton
                 href="/contact"
                 variant="outlineDark"
                 className="w-full sm:w-auto lg:w-full justify-center"
               >
-                Request Pipeline Assessment
+                Request a Revenue Assessment
               </MagneticButton>
             </SectionReveal>
           </div>

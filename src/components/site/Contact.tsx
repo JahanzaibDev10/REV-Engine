@@ -14,16 +14,18 @@ const INDUSTRY_OPTIONS = [
   "Other",
 ];
 const INTEREST_OPTIONS = [
-  "Lead Generation",
-  "Appointment Setting",
-  "Revenue Intelligence",
-  "Sales Optimization",
+  "Revenue Assessment",
   "Hidden Pipeline Assessment",
-  "CRM Revenue Audit",
+  "CRM Revenue Optimization Audit",
+  "Managed Revenue Recovery",
   "Pipeline Reactivation",
-  "Revenue Recovery Program",
+  "Pipeline Acceleration",
+  "B2B Lead Generation",
+  "Appointment Setting",
+  "SDR-as-a-Service",
+  "Strategic Revenue Audit",
+  "Revenue Recovery Blueprint",
   "Pilot Engagement",
-  "Full Revenue Engine",
 ];
 
 export function Contact({ standalone = false }: { standalone?: boolean }) {
@@ -58,7 +60,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
       id="contact"
       className={`relative bg-brand-navy overflow-hidden ${
         standalone
-          ? "pt-[calc(72px+clamp(2rem,6vw,3rem))] pb-[clamp(3rem,8vw,5rem)]"
+          ? "pt-[calc(72px+clamp(2rem,6vw,3rem))] sm:pt-[calc(80px+clamp(2rem,6vw,3rem))] pb-[clamp(3rem,8vw,5rem)]"
           : "py-[clamp(4rem,10vw,9rem)]"
       }`}
     >

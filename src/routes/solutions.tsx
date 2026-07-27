@@ -1,19 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
-import { Services, Process } from "@/components/site/Sections";
+import { SERVICE_PAGE_HERO } from "@/data/revenue-services";
 import {
   RevenueIntelligenceHero,
   RevenueServicePortfolio,
   AIRevenueIntelligence,
-  RevenueRecoveryProcess,
   PilotProgrammeCTA,
+  ServiceCategoryNav,
+  RevenueProblemOverview,
+  ServicesFaq,
 } from "@/components/site/revenue";
 
 export const Route = createFileRoute("/solutions")({
   component: SolutionsPage,
   head: () => ({
-    meta: [{ title: "Our Solutions — RevEngine-IQ" }],
+    meta: [
+      {
+        title:
+          "Revenue Recovery & B2B Pipeline Services — RevEngine-IQ",
+      },
+      {
+        name: "description",
+        content:
+          "Explore RevEngine-IQ services: Hidden Pipeline Assessment, CRM revenue audits, pipeline reactivation and acceleration, B2B lead generation, appointment setting, SDR-as-a-Service, and strategic revenue audits.",
+      },
+    ],
   }),
 });
 
@@ -21,16 +33,16 @@ function SolutionsPage() {
   return (
     <SiteLayout>
       <PageHero
-        eyebrow="Our Solutions"
-        heading="Intelligent outreach. Real revenue generated results."
-        description="From B2B lead generation and appointment setting to revenue intelligence and recovery — our services support every stage of the B2B revenue journey."
+        eyebrow={SERVICE_PAGE_HERO.eyebrow}
+        heading={SERVICE_PAGE_HERO.heading}
+        description={SERVICE_PAGE_HERO.description}
       />
-      <Services />
+      <RevenueProblemOverview />
+      <ServiceCategoryNav />
       <RevenueIntelligenceHero />
       <RevenueServicePortfolio />
       <AIRevenueIntelligence />
-      <RevenueRecoveryProcess />
-      <Process />
+      <ServicesFaq />
       <PilotProgrammeCTA />
     </SiteLayout>
   );

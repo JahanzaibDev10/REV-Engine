@@ -13,17 +13,29 @@ export function SectionReveal({
   children,
   className,
   delay = 0,
+  instant = false,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  /** Skip scroll animation — content is visible immediately */
+  instant?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-40px", amount: 0.05 });
   const variants: Variants = {
-    hidden: { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay } },
+    hidden: { opacity: 0, y: 16 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: instant ? 0 : 0.35, ease: [0.22, 1, 0.36, 1], delay: instant ? 0 : delay },
+    },
   };
+
+  if (instant) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       ref={ref}
@@ -36,6 +48,7 @@ export function SectionReveal({
     </motion.div>
   );
 }
+
 
 export function MagneticButton({
   children,
@@ -100,10 +113,14 @@ export function MagneticButton({
   if (href) {
     const isHash = href.startsWith("#");
     const isRoute = href.startsWith("/");
+    const hashIndex = href.indexOf("#");
+    const hasPathHash = isRoute && hashIndex > 0;
+    const routePath = hasPathHash ? href.slice(0, hashIndex) : href;
+    const routeHash = hasPathHash ? href.slice(hashIndex + 1) : undefined;
 
     if (isRoute) {
       return (
-        <Link to={href} onClick={onClick}>
+        <Link to={routePath} hash={routeHash} onClick={onClick}>
           {inner}
         </Link>
       );

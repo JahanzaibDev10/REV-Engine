@@ -9,7 +9,14 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 export const Route = createFileRoute("/industries")({
   component: IndustriesPage,
   head: () => ({
-    meta: [{ title: "Industries & Clients — RevEngine-IQ" }],
+    meta: [
+      { title: "Industries We Serve — RevEngine-IQ" },
+      {
+        name: "description",
+        content:
+          "RevEngine-IQ serves Cybersecurity, FinTech, EdTech, Healthcare, SaaS, and Professional Services with revenue recovery, CRM intelligence, and B2B pipeline execution.",
+      },
+    ],
   }),
 });
 

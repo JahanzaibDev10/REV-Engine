@@ -7,7 +7,8 @@ const NAV = [
   { label: "Home", to: "/" as const },
   { label: "About Us", to: "/about" as const },
   { label: "Our Team", to: "/team" as const },
-  { label: "Solutions", to: "/solutions" as const },
+  { label: "Services", to: "/solutions" as const },
+  { label: "How It Works", to: "/how-it-works" as const },
   { label: "Industries", to: "/industries" as const },
   { label: "Contact", to: "/contact" as const },
 ];
@@ -30,8 +31,9 @@ export function Footer() {
             <BrandLogo onDark variant="footer" />
           </Link>
           <p className="mt-6 text-[14px] leading-relaxed text-white/55 max-w-sm">
-            Intelligent outreach and real revenue results — B2B lead generation, appointment
-            setting, and revenue intelligence for companies serving nationwide.
+            Revenue intelligence and execution — recovering pipeline already in your CRM while
+            building new outbound opportunity through assessments, managed recovery, and white-glove
+            lead generation.
           </p>
           <a
             href={SITE.linkedinCompany}
@@ -50,7 +52,7 @@ export function Footer() {
           </div>
           <ul className="mt-5 space-y-3">
             {NAV.map((n) => (
-              <li key={n.to}>
+              <li key={`${n.label}-${n.to}`}>
                 <Link
                   to={n.to}
                   className="text-[14px] text-white/70 hover:text-brand-orange transition-colors duration-300"

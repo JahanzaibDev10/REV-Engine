@@ -74,36 +74,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "RevEngine-IQ — Driving Revenue Intelligence | B2B Lead Generation" },
+      { title: "RevEngine-IQ — Revenue Intelligence & Pipeline Execution" },
       {
         name: "description",
         content:
-          "RevEngine-IQ is a B2B revenue growth consultancy specializing in intelligent lead generation, appointment setting, and revenue intelligence. Founded by Kristie Morgan in Lillington, NC — serving clients nationwide.",
+          "RevEngine-IQ helps B2B companies recover revenue already sitting inside their CRM while building new outbound pipeline — CRM audits, pipeline reactivation, appointment setting, and revenue intelligence.",
       },
       {
         name: "keywords",
         content:
-          "RevEngine-IQ, B2B lead generation, appointment setting, revenue intelligence, sales pipeline, revenue growth, Kristie Morgan, Lillington NC",
+          "RevEngine-IQ, revenue recovery services, CRM revenue audit, pipeline reactivation, pipeline acceleration, B2B lead generation, appointment setting services, SDR-as-a-Service, sales process audit, revenue intelligence, forecast accuracy review, account expansion audit, dormant opportunity reactivation, CRM pipeline optimization, Kristie Morgan, Lillington NC",
       },
       { name: "author", content: "RevEngine-IQ" },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#10143A" },
-      { property: "og:title", content: "RevEngine-IQ — Driving Revenue Intelligence" },
+      { property: "og:title", content: "RevEngine-IQ — Revenue Intelligence & Pipeline Execution" },
       {
         property: "og:description",
         content:
-          "Accelerate your sales pipeline with intelligent lead generation, appointment setting, and revenue intelligence for B2B companies nationwide.",
+          "Recover existing pipeline and build new outbound opportunity with revenue intelligence, CRM audits, and white-glove execution.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "RevEngine-IQ" },
       { property: "og:url", content: "https://revengine-iq.com/" },
       { property: "og:image", content: "https://revengine-iq.com/logo.png" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "RevEngine-IQ — Driving Revenue Intelligence" },
+      { name: "twitter:title", content: "RevEngine-IQ — Revenue Intelligence & Pipeline Execution" },
       {
         name: "twitter:description",
         content:
-          "B2B lead generation, appointment setting, and revenue intelligence for modern revenue teams.",
+          "CRM recovery, pipeline acceleration, and B2B lead generation for modern revenue teams.",
       },
       { name: "twitter:image", content: "https://revengine-iq.com/logo.png" },
     ],
@@ -135,7 +135,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               url: "https://revengine-iq.com/",
               logo: "https://revengine-iq.com/logo.png",
               description:
-                "B2B revenue growth consultancy — lead generation, appointment setting, and revenue intelligence.",
+                "B2B revenue intelligence and execution partner — CRM recovery, pipeline acceleration, lead generation, and appointment setting.",
               sameAs: ["https://www.linkedin.com/company/rev-engine-iq/"],
               address: {
                 "@type": "PostalAddress",
@@ -159,10 +159,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               url: "https://revengine-iq.com/",
               areaServed: "United States",
               serviceType: [
-                "Lead Generation",
-                "Appointment Setting",
+                "Revenue Recovery Services",
+                "CRM Revenue Audit",
+                "Pipeline Reactivation",
+                "Pipeline Acceleration",
+                "B2B Lead Generation",
+                "Appointment Setting Services",
+                "SDR-as-a-Service",
+                "Sales Process Audit",
                 "Revenue Intelligence",
-                "Sales Optimization",
               ],
               priceRange: "$$",
               openingHours: "Mo-Fr 09:00-17:00",
@@ -171,7 +176,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "WebSite",
               name: "RevEngine-IQ",
               url: "https://revengine-iq.com/",
-              description: "Driving Revenue Intelligence for B2B teams nationwide.",
+              description:
+                "Recover existing revenue and build new outbound pipeline for B2B teams nationwide.",
             },
           ],
         }),

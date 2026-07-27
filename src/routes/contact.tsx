@@ -5,7 +5,14 @@ import { Contact } from "@/components/site/Contact";
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
-    meta: [{ title: "Contact Us — RevEngine-IQ" }],
+    meta: [
+      { title: "Request a Revenue Assessment — RevEngine-IQ" },
+      {
+        name: "description",
+        content:
+          "Contact RevEngine-IQ to request a revenue assessment, CRM audit, pipeline reactivation program, or white-glove B2B appointment setting. Based in Lillington, NC — serving nationwide.",
+      },
+    ],
   }),
 });
 

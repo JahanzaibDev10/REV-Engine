@@ -9,7 +9,14 @@ import { ExternalLink } from "lucide-react";
 export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () => ({
-    meta: [{ title: "About Us — RevEngine-IQ" }],
+    meta: [
+      { title: "About RevEngine-IQ — Revenue Intelligence Partner" },
+      {
+        name: "description",
+        content:
+          "Learn how RevEngine-IQ evolved from VES into a revenue intelligence and execution partner — recovering CRM pipeline and building new outbound opportunity for B2B teams.",
+      },
+    ],
   }),
 });
 

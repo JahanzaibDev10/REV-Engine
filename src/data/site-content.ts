@@ -18,12 +18,14 @@ export const SITE = {
 
 export const HOME_HERO = {
   eyebrow: "Welcome to RevEngine-IQ",
-  badge: "Where demand meets opportunity",
-  heading: "Intelligent Outreach. Real Revenue Generated Results.",
+  badge: "Revenue intelligence & execution",
+  heading: "Find the Revenue Already Hiding in Your Pipeline",
   description:
-    "We help B2B companies book sales meetings with qualified decision-makers — from Managers and Directors to VPs and C-Suite — without hiring or guessing.",
-  primaryCta: { label: "Book Your Growth Discovery Call", href: "/contact" },
-  secondaryCta: { label: "Explore Our Solutions", href: "/solutions" },
+    "RevEngine-IQ identifies revenue leakage, reactivates dormant opportunities, accelerates stalled deals, and builds new outbound pipeline through a combination of revenue intelligence and hands-on execution.",
+  supportLine:
+    "From CRM audits to fully managed pipeline recovery and outbound lead generation.",
+  primaryCta: { label: "Request a Revenue Assessment", href: "/contact" },
+  secondaryCta: { label: "Explore Our Services", href: "/solutions" },
   stats: [
     { k: "Lillington, NC", v: "Serving nationwide" },
     { k: "35+ years", v: "Human-driven conversations" },
@@ -63,7 +65,7 @@ export const ABOUT_CONTENT = {
   },
   whyTitle: "The IQ behind Revenue",
   whyIntro:
-    "Every conversation is intentional. Every meeting is revenue-aligned. We connect you with the right decision-makers and build pipeline that qualifies.",
+    "We combine strategy, data, and hands-on execution to recover revenue already in your CRM — and build new outbound pipeline with intentional conversations.",
   differentiators: [
     "Precision targeting",
     "Strategic qualification",
@@ -75,7 +77,7 @@ export const ABOUT_CONTENT = {
   partnership: {
     title: "Full Pipeline Partnership",
     description:
-      "A comprehensive revenue engine — strategy, outreach, qualification, and booked meetings that qualify.",
+      "A comprehensive revenue engine — strategy, outreach, qualification, recovery, and booked meetings that qualify.",
     steps: ["Identify", "Engage", "Book", "Close"],
   },
   appointmentSetting: {
@@ -167,8 +169,8 @@ export const INDUSTRIES_CONTENT = {
 
 export const CONTACT_CONTENT = {
   eyebrow: "Contact us",
-  heading: "Better yet — book your Discovery Call.",
+  heading: "Request a Revenue Assessment.",
   description:
-    "We love our customers, so feel free to call during normal business hours. Share a few details and Kristie will personally follow up within one business day.",
-  cta: "Schedule a Discovery Call",
+    "Share a few details about your CRM, pipeline, or outbound goals. Kristie will personally follow up within one business day — call during normal business hours if you prefer.",
+  cta: "Book a Strategy Call",
 } as const;

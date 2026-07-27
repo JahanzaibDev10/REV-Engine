@@ -10,7 +10,7 @@ type PageHeroProps = {
 export function PageHero({ eyebrow, heading, description, dark = true }: PageHeroProps) {
   return (
     <section
-      className={`relative overflow-hidden pt-[calc(72px+clamp(2.5rem,6vw,4rem))] pb-[clamp(2.5rem,6vw,4rem)] ${
+      className={`relative overflow-hidden pt-[calc(72px+clamp(2.5rem,6vw,4rem))] sm:pt-[calc(80px+clamp(2.5rem,6vw,4rem))] pb-[clamp(2.5rem,6vw,4rem)] ${
         dark ? "bg-brand-navy text-white" : "bg-brand-ivory text-brand-navy"
       }`}
     >

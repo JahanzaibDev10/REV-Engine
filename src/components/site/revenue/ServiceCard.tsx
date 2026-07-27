@@ -11,6 +11,7 @@ import {
   GitBranch,
   LineChart,
   Layers,
+  Handshake,
   type LucideIcon,
 } from "lucide-react";
 import { CheckCircle2, ArrowRight } from "lucide-react";
@@ -21,17 +22,18 @@ import { MagneticButton } from "../primitives";
 const SERVICE_ICONS: Record<string, LucideIcon> = {
   "hidden-pipeline-assessment": Search,
   "crm-revenue-audit": Database,
+  "managed-revenue-recovery": Handshake,
   "revenue-recovery-program": RefreshCw,
   "pipeline-reactivation": Zap,
   "pipeline-acceleration": TrendingUp,
   "b2b-lead-generation": Target,
   "appointment-setting": CalendarCheck,
   "sdr-as-a-service": Users,
-  "outbound-pipeline": TrendingUp,
+  "outbound-pipeline": Layers,
   "revenue-execution-assessment": ClipboardCheck,
   "sales-process-audit": GitBranch,
   "forecast-accuracy-review": LineChart,
-  "account-expansion-audit": Layers,
+  "account-expansion-audit": TrendingUp,
 };
 
 type ServiceCardProps = {
@@ -39,14 +41,14 @@ type ServiceCardProps = {
   index?: number;
 };
 
-export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
+export function ServiceCard({ service }: ServiceCardProps) {
   const Icon = SERVICE_ICONS[service.id] ?? Target;
-  const listItems = service.reviewAreas ?? service.services ?? service.checklist;
+  const listItems = service.reviewAreas ?? service.services ?? service.checklist ?? service.phases;
 
   return (
     <article
-      className="premium-card group flex h-full flex-col rounded-2xl border border-brand-navy/10 bg-brand-ivory/60 p-[clamp(1.25rem,3vw,1.75rem)] hover:border-brand-orange/25 hover:bg-white hover:shadow-[0_1.875rem_5rem_-2.5rem_rgba(16,20,58,0.45)]"
-      style={{ animationDelay: `${index * 50}ms` }}
+      id={service.id}
+      className="premium-card group flex h-full scroll-mt-[96px] flex-col rounded-2xl border border-brand-navy/10 bg-white p-4 sm:p-5 md:p-6 hover:border-brand-orange/25 hover:shadow-[0_1.875rem_5rem_-2.5rem_rgba(16,20,58,0.45)]"
     >
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div
@@ -76,12 +78,45 @@ export function ServiceCard({ service, index = 0 }: ServiceCardProps) {
       )}
 
       {service.supportingText && (
-        <p className="mt-3 text-[13px] leading-relaxed text-brand-ink/60">
-          {service.supportingText}
-        </p>
+        <p className="mt-3 text-[13px] leading-relaxed text-brand-ink/60">{service.supportingText}</p>
       )}
 
-      {listItems && listItems.length > 0 && (
+      {service.audience && service.audience.length > 0 && (
+        <div className="mt-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-navy/50">
+            Built for
+          </p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-brand-ink/70">
+            {service.audience.join(" · ")}
+          </p>
+        </div>
+      )}
+
+      {service.sections && service.sections.length > 0 && (
+        <div className="mt-5 space-y-4 border-t border-brand-navy/10 pt-5">
+          {service.sections.map((section) => (
+            <div key={section.title}>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-navy/55">
+                {section.title}
+              </p>
+              <ul className="mt-2 space-y-1.5" aria-label={section.title}>
+                {section.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-[13px] text-brand-ink/75">
+                    <CheckCircle2
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-orange"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {!service.sections?.length && listItems && listItems.length > 0 && (
         <ul
           className="mt-5 space-y-2 border-t border-brand-navy/10 pt-5"
           aria-label={`${service.title} details`}

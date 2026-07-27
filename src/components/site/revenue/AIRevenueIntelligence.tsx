@@ -1,16 +1,24 @@
-import { Brain, CheckCircle2 } from "lucide-react";
+import { Brain, CheckCircle2, ArrowRight } from "lucide-react";
 import { AI_REVENUE_SECTION } from "@/data/revenue-services";
-import { EyebrowLabel, SectionReveal } from "../primitives";
+import { EyebrowLabel, MagneticButton, SectionReveal } from "../primitives";
 import { RevenueBlueprintTimeline } from "./RevenueBlueprintTimeline";
 
 export function AIRevenueIntelligence() {
-  const { eyebrow, heading, description, analysisAreas, deliverable, supportingText, timeline } =
-    AI_REVENUE_SECTION;
+  const {
+    eyebrow,
+    heading,
+    description,
+    analysisAreas,
+    deliverable,
+    supportingText,
+    timeline,
+    cta,
+  } = AI_REVENUE_SECTION;
 
   return (
     <section
       id="revenue-ai"
-      className="relative overflow-hidden bg-brand-navy py-[clamp(4rem,10vw,9rem)]"
+      className="relative scroll-mt-[96px] overflow-hidden bg-brand-navy py-[clamp(4rem,10vw,9rem)]"
       aria-labelledby="revenue-ai-heading"
     >
       <div
@@ -40,9 +48,15 @@ export function AIRevenueIntelligence() {
                 <Brain className="h-5 w-5" strokeWidth={2} />
               </div>
               <p className="text-[13.5px] leading-relaxed text-white/75">
-                CRM analysis, pipeline intelligence and targeted execution — combined into one
-                practical recovery plan.
+                Revenue intelligence before revenue execution — diagnosis first, then practical
+                recovery and outbound plans.
               </p>
+            </div>
+
+            <div className="mt-8">
+              <MagneticButton href={cta.href} variant="primary">
+                {cta.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </MagneticButton>
             </div>
           </SectionReveal>
 

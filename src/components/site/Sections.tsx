@@ -480,54 +480,59 @@ export function Testimonials() {
 /* ---------- Founder Bio ---------- */
 export function Founder() {
   return (
-    <section id="founder" className="relative bg-white py-28 md:py-36">
-      <div className="container-x grid grid-cols-1 lg:grid-cols-12 items-center gap-14">
-        <SectionReveal className="lg:col-span-5">
+    <section id="founder" className="relative bg-white py-[clamp(3.5rem,8vw,6rem)]">
+      <div className="container-x grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mx-auto w-full max-w-[16rem] sm:max-w-[18rem] lg:col-span-4 lg:mx-0 lg:max-w-[20rem]">
           <div className="relative group">
-            <div className="absolute -inset-4 rounded-3xl bg-brand-orange/20 blur-2xl -z-10 transition-opacity duration-500 group-hover:opacity-90" />
-            <div className="relative overflow-hidden rounded-3xl ring-1 ring-brand-navy/10 aspect-[4/5] bg-[#E4E6EB] transition-transform duration-500 group-hover:scale-[1.01]">
+            <div className="absolute -inset-2 rounded-2xl bg-brand-orange/15 blur-xl -z-10" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-brand-navy/10 bg-[#E4E6EB]">
               <img
                 src={kristiePhoto}
                 alt="Kristie Morgan, Founder and CEO of RevEngine-IQ"
-                width={400}
-                height={500}
+                width={420}
+                height={525}
                 loading="lazy"
-                className="h-full w-full object-cover object-top"
+                decoding="async"
+                className="h-full w-full object-cover object-[center_18%] brightness-[1.02] contrast-[1.08] saturate-[1.05]"
               />
             </div>
-            <div className="absolute -bottom-5 -right-5 rounded-2xl bg-brand-navy p-5 text-white shadow-xl transition-transform duration-300 group-hover:-translate-y-1">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-white/50">
+            <div className="absolute bottom-2.5 right-2.5 rounded-lg bg-brand-navy px-3 py-2 text-white shadow-lg">
+              <div className="text-[8px] uppercase tracking-[0.14em] text-white/50 sm:text-[9px]">
                 {FOUNDER.title}
               </div>
-              <div className="mt-1 font-display text-lg font-semibold">{FOUNDER.name}</div>
+              <div className="mt-0.5 font-display text-[13px] font-semibold sm:text-sm">
+                {FOUNDER.name}
+              </div>
             </div>
           </div>
-        </SectionReveal>
+        </div>
 
-        <SectionReveal className="lg:col-span-7" delay={0.1}>
+        <div className="flex flex-col justify-center lg:col-span-8">
           <EyebrowLabel>{FOUNDER.eyebrow}</EyebrowLabel>
-          <h2 className="mt-5 font-display text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] text-brand-navy text-balance">
+          <h2 className="mt-3 font-display text-[clamp(1.5rem,3.5vw,2.35rem)] font-semibold leading-[1.12] text-brand-navy text-balance">
             {FOUNDER.heading}
           </h2>
           {FOUNDER.bio.map((p) => (
             <p
               key={p.slice(0, 24)}
-              className="mt-6 text-[16px] leading-relaxed text-brand-ink/75 max-w-2xl"
+              className="mt-4 text-[14px] leading-relaxed text-brand-ink/75 sm:text-[15px] max-w-xl"
             >
               {p}
             </p>
           ))}
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-5 max-w-xl">
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-lg">
             {FOUNDER.stats.map((s) => (
-              <div key={s.l} className="border-l-2 border-brand-orange pl-4">
-                <div className="font-display text-xl font-semibold text-brand-navy">{s.k}</div>
-                <div className="text-[12px] uppercase tracking-[0.14em] text-brand-ink/55 mt-1">
+              <div key={s.l} className="border-l-2 border-brand-orange pl-3">
+                <div className="font-display text-lg font-semibold text-brand-navy sm:text-xl">
+                  {s.k}
+                </div>
+                <div className="text-[11px] uppercase tracking-[0.12em] text-brand-ink/55 mt-1">
                   {s.l}
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <MagneticButton href="/contact" variant="primary">
               Talk with Kristie <ArrowRight className="h-4 w-4" />
             </MagneticButton>
@@ -536,12 +541,12 @@ export function Founder() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Kristie Morgan on LinkedIn"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-brand-navy/15 text-brand-navy transition-all duration-300 hover:border-brand-orange hover:bg-brand-orange hover:text-white hover:scale-105 hover:shadow-[0_10px_28px_-12px_rgba(244,122,32,0.7)]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-navy/15 text-brand-navy transition-all duration-300 hover:border-brand-orange hover:bg-brand-orange hover:text-white hover:scale-105"
             >
               <Linkedin className="h-5 w-5" strokeWidth={2} />
             </a>
           </div>
-        </SectionReveal>
+        </div>
       </div>
     </section>
   );

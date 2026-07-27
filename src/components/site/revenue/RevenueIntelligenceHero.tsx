@@ -9,7 +9,7 @@ export function RevenueIntelligenceHero() {
   return (
     <section
       id="revenue-intelligence"
-      className="relative overflow-hidden bg-white py-[clamp(4rem,10vw,9rem)]"
+      className="relative scroll-mt-[96px] overflow-hidden bg-white py-[clamp(4rem,10vw,9rem)]"
       aria-labelledby="revenue-intelligence-heading"
     >
       <div
