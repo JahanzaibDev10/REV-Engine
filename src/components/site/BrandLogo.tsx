@@ -1,73 +1,60 @@
-/** Brand mark + wordmark — typographic logo treatment (not a photo). */
+/** Official RevEngine-IQ logo image. */
 export function BrandLogo({
   onDark = false,
   className = "",
+  variant = "default",
 }: {
   onDark?: boolean;
   className?: string;
+  variant?: "default" | "compact" | "footer";
 }) {
-  const iq = onDark ? "text-white" : "text-brand-navy";
-  const tag = onDark ? "text-white/55" : "text-brand-ink/55";
+  const heightClass =
+    variant === "compact"
+      ? "h-8 sm:h-9"
+      : variant === "footer"
+        ? "h-9 sm:h-10 md:h-11"
+        : "h-9 sm:h-10 md:h-11 lg:h-12";
 
-  return (
-    <span className={`inline-flex items-center gap-2.5 leading-none ${className}`}>
-      <LogoMark className="h-9 w-9 shrink-0" />
-      <span className="flex flex-col gap-0.5 min-w-0">
-        <span className="font-display text-[17px] font-bold tracking-tight whitespace-nowrap">
-          <span className="text-brand-orange">RevEngine</span>
-          <span className={iq}>-IQ</span>
-        </span>
-        <span className={`text-[9px] uppercase tracking-[0.16em] font-medium whitespace-nowrap ${tag}`}>
-          Driving Revenue Intelligence
-        </span>
-      </span>
-    </span>
+  const widthClass =
+    variant === "compact"
+      ? "max-w-[9.5rem] sm:max-w-[10.5rem]"
+      : variant === "footer"
+        ? "max-w-[11rem] sm:max-w-[12.5rem] md:max-w-[14rem]"
+        : "max-w-[10.5rem] sm:max-w-[12rem] md:max-w-[13.5rem] lg:max-w-[15rem]";
+
+  const logo = (
+    <img
+      src="/logo.png"
+      alt="RevEngine-IQ — Driving Revenue Intelligence"
+      width={240}
+      height={64}
+      decoding="async"
+      className={`block ${heightClass} ${widthClass} w-auto object-contain object-left select-none`}
+    />
   );
+
+  if (onDark) {
+    return (
+      <span
+        className={`inline-flex items-center rounded-lg bg-white px-2 py-1 sm:px-2.5 sm:py-1.5 shadow-[0_2px_14px_rgba(0,0,0,0.14)] ring-1 ring-black/5 ${className}`}
+      >
+        {logo}
+      </span>
+    );
+  }
+
+  return <span className={`inline-flex items-center leading-none ${className}`}>{logo}</span>;
 }
 
-function LogoMark({ className = "" }: { className?: string }) {
+export function BrandLogoMark({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      className={className}
+    <img
+      src="/logo-mark.png"
+      alt=""
       aria-hidden
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {/* road */}
-      <path
-        d="M4 56c8-10 16-16 26-18 2-.4 4-.6 6-.6"
-        stroke="#10143A"
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M6 55c7-9 14-14 23-16"
-        stroke="white"
-        strokeWidth="1.2"
-        strokeDasharray="2.5 2.5"
-        strokeLinecap="round"
-      />
-      {/* gauge ring */}
-      <circle cx="34" cy="28" r="18" stroke="#1AB8B0" strokeWidth="4" />
-      <path
-        d="M22 38a17 17 0 0 1 24-24"
-        stroke="#F47A20"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      {/* bars */}
-      <rect x="26" y="30" width="4.5" height="10" rx="1" fill="#10143A" />
-      <rect x="32.5" y="24" width="4.5" height="16" rx="1" fill="#10143A" />
-      <rect x="39" y="18" width="4.5" height="22" rx="1" fill="#F47A20" />
-      {/* needle */}
-      <path
-        d="M30 36 L48 16"
-        stroke="#F47A20"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      <circle cx="30" cy="36" r="2.4" fill="#F47A20" />
-    </svg>
+      width={40}
+      height={40}
+      className={`h-9 w-9 sm:h-10 sm:w-10 object-contain ${className}`}
+    />
   );
 }

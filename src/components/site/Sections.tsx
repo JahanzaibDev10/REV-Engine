@@ -20,58 +20,75 @@ import {
   CheckCircle2,
   Linkedin,
 } from "lucide-react";
+import kristiePhoto from "@/assets/kristie-morgan.jpg";
+import { FOUNDER, ABOUT_CONTENT } from "@/data/site-content";
 import { EyebrowLabel, MagneticButton, SectionReveal, StatCounter } from "./primitives";
 
 /* ---------- About ---------- */
-export function About() {
+export function About({ compact = false }: { compact?: boolean }) {
+  const { eyebrow, heading, intro, differentiators, partnership } = ABOUT_CONTENT;
+
   return (
-    <section id="about" className="relative bg-brand-ivory py-28 md:py-36">
+    <section id="about" className="relative bg-brand-ivory py-[clamp(4rem,10vw,9rem)]">
       <div className="container-x grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
         <SectionReveal className="lg:col-span-6">
-          <EyebrowLabel>About RevEngine-IQ</EyebrowLabel>
-          <h2 className="mt-5 font-display text-4xl md:text-5xl font-semibold leading-[1.05] text-brand-navy text-balance">
-            A revenue partner, not another agency.
+          <EyebrowLabel>{eyebrow}</EyebrowLabel>
+          <h2 className="mt-5 font-display text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] text-brand-navy text-balance">
+            {heading}
           </h2>
-          <p className="mt-6 text-[16.5px] leading-relaxed text-brand-ink/75 max-w-xl">
-            Founded in Lillington, NC, RevEngine-IQ combines 25+ years of B2B sales leadership with modern revenue intelligence — building predictable pipeline for technology, healthcare, and professional services companies across the country.
+          <p className="mt-6 text-[clamp(0.9375rem,2vw,1.03125rem)] leading-relaxed text-brand-ink/75 max-w-xl">
+            {intro}
           </p>
           <ul className="mt-8 space-y-3.5">
-            {[
-              "Senior-led strategy — no junior handoffs",
-              "Data-first playbooks tuned to your ICP",
-              "Transparent reporting on every touchpoint",
-              "Nationwide reach, boutique attention",
-            ].map((t) => (
+            {differentiators.map((t) => (
               <li key={t} className="flex items-start gap-3 text-[15px] text-brand-ink">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" strokeWidth={2} />
+                <CheckCircle2
+                  className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange"
+                  strokeWidth={2}
+                />
                 <span>{t}</span>
               </li>
             ))}
           </ul>
+          {!compact && (
+            <MagneticButton href="/about" variant="ghost" className="mt-8 !px-0">
+              Learn more about us <ArrowRight className="h-4 w-4" />
+            </MagneticButton>
+          )}
         </SectionReveal>
 
         <SectionReveal className="lg:col-span-6" delay={0.1}>
           <div className="grid grid-cols-2 gap-5">
             {[
-              { k: "25+", l: "Years combined sales expertise" },
-              { k: "4", l: "Core B2B service pillars" },
+              { k: "35+", l: "Years combined expertise" },
+              { k: "6", l: "Core industry verticals" },
               { k: "50", l: "States served nationwide", suffix: "" },
               { k: "1", l: "Business day response time" },
             ].map((s) => (
-              <div key={s.l} className="rounded-2xl border border-brand-navy/10 bg-white p-6 shadow-[0_1px_2px_rgba(16,20,58,0.04)] transition-all hover:-translate-y-1 hover:shadow-[0_20px_60px_-30px_rgba(16,20,58,0.35)]">
+              <div
+                key={s.l}
+                className="rounded-2xl border border-brand-navy/10 bg-white p-6 shadow-[0_1px_2px_rgba(16,20,58,0.04)] transition-all hover:-translate-y-1 hover:shadow-[0_20px_60px_-30px_rgba(16,20,58,0.35)]"
+              >
                 <div className="font-display text-4xl font-semibold text-brand-navy">{s.k}</div>
                 <div className="mt-3 text-[13px] leading-snug text-brand-ink/60">{s.l}</div>
               </div>
             ))}
           </div>
           <div className="mt-6 rounded-2xl bg-brand-navy p-6 text-white">
-            <div className="flex items-start gap-3">
-              <Quote className="h-5 w-5 text-brand-orange" />
-              <p className="text-[15px] leading-relaxed text-white/85">
-                "Revenue intelligence isn't a dashboard — it's a discipline. We help you install it."
-              </p>
+            <div className="text-[11px] uppercase tracking-[0.18em] text-white/50">
+              {partnership.title}
             </div>
-            <div className="mt-3 pl-8 text-xs uppercase tracking-[0.18em] text-white/50">Kristie Morgan · Founder & CEO</div>
+            <p className="mt-3 text-[15px] leading-relaxed text-white/85">
+              {partnership.description}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-orange">
+              {partnership.steps.map((step, i) => (
+                <span key={step} className="flex items-center gap-2">
+                  {step}
+                  {i < partnership.steps.length - 1 && <span className="text-white/30">→</span>}
+                </span>
+              ))}
+            </div>
           </div>
         </SectionReveal>
       </div>
@@ -107,17 +124,18 @@ const SERVICES = [
   },
 ];
 
-export function Services() {
+export function Services({ compact = false }: { compact?: boolean }) {
   return (
-    <section id="services" className="relative bg-white py-28 md:py-36">
+    <section id="services" className="relative bg-white py-[clamp(4rem,10vw,9rem)]">
       <div className="container-x">
         <SectionReveal className="max-w-2xl">
-          <EyebrowLabel>Services</EyebrowLabel>
-          <h2 className="mt-5 font-display text-4xl md:text-5xl font-semibold leading-[1.05] text-brand-navy text-balance">
-            Four disciplines. One revenue engine.
+          <EyebrowLabel>Our Solutions</EyebrowLabel>
+          <h2 className="mt-5 font-display text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] text-brand-navy text-balance">
+            Strategic B2B lead generation and appointment setting.
           </h2>
           <p className="mt-5 text-[16px] text-brand-ink/70">
-            Deployed independently or as an integrated growth system — matched to where you actually leak revenue today.
+            Premium B2B lead generation and appointment setting — smart, targeted outreach that
+            fills your pipeline. Engineered for modern revenue teams.
           </p>
         </SectionReveal>
 
@@ -128,7 +146,9 @@ export function Services() {
                 <div className="mb-8 grid h-12 w-12 place-items-center rounded-xl bg-brand-navy text-brand-orange transition-colors group-hover:bg-brand-orange group-hover:text-white">
                   <s.Icon className="h-5 w-5" strokeWidth={2} />
                 </div>
-                <h3 className="font-display text-[22px] font-semibold text-brand-navy">{s.title}</h3>
+                <h3 className="font-display text-[22px] font-semibold text-brand-navy">
+                  {s.title}
+                </h3>
                 <p className="mt-3 text-[14.5px] leading-relaxed text-brand-ink/70">{s.desc}</p>
                 <ul className="mt-6 space-y-2 border-t border-brand-navy/10 pt-5">
                   {s.features.map((f) => (
@@ -142,6 +162,13 @@ export function Services() {
             </SectionReveal>
           ))}
         </div>
+        {compact && (
+          <SectionReveal className="mt-10">
+            <MagneticButton href="/solutions" variant="ghost" className="!px-0">
+              Explore revenue intelligence services <ArrowRight className="h-4 w-4" />
+            </MagneticButton>
+          </SectionReveal>
+        )}
       </div>
     </section>
   );
@@ -149,10 +176,30 @@ export function Services() {
 
 /* ---------- Process ---------- */
 const STEPS = [
-  { Icon: Search, k: "01", title: "Analyze", desc: "We audit your ICP, funnel, and revenue signals to find the biggest levers first." },
-  { Icon: Compass, k: "02", title: "Strategize", desc: "A tailored playbook — channels, messaging, cadences, and measurement all in one plan." },
-  { Icon: Rocket, k: "03", title: "Execute", desc: "Our senior team runs the motion, from outbound to booked meetings, with weekly reporting." },
-  { Icon: Gauge, k: "04", title: "Optimize", desc: "Continuous tuning against pipeline data — because a revenue engine is never 'done'." },
+  {
+    Icon: Search,
+    k: "01",
+    title: "Analyze",
+    desc: "We audit your ICP, funnel, and revenue signals to find the biggest levers first.",
+  },
+  {
+    Icon: Compass,
+    k: "02",
+    title: "Strategize",
+    desc: "A tailored playbook — channels, messaging, cadences, and measurement all in one plan.",
+  },
+  {
+    Icon: Rocket,
+    k: "03",
+    title: "Execute",
+    desc: "Our senior team runs the motion, from outbound to booked meetings, with weekly reporting.",
+  },
+  {
+    Icon: Gauge,
+    k: "04",
+    title: "Optimize",
+    desc: "Continuous tuning against pipeline data — because a revenue engine is never 'done'.",
+  },
 ];
 
 export function Process() {
@@ -178,7 +225,9 @@ export function Process() {
                     <div className="grid h-[88px] w-[88px] place-items-center rounded-full bg-brand-navy text-white ring-8 ring-brand-ivory">
                       <s.Icon className="h-6 w-6 text-brand-orange" strokeWidth={2} />
                     </div>
-                    <span className="font-display text-4xl font-semibold text-brand-navy/10">{s.k}</span>
+                    <span className="font-display text-4xl font-semibold text-brand-navy/10">
+                      {s.k}
+                    </span>
                   </div>
                   <h3 className="font-display text-xl font-semibold text-brand-navy">{s.title}</h3>
                   <p className="mt-3 text-[14px] leading-relaxed text-brand-ink/65">{s.desc}</p>
@@ -194,13 +243,29 @@ export function Process() {
 
 /* ---------- Industries carousel ---------- */
 const INDUSTRIES = [
-  { Icon: Cpu, title: "Technology & SaaS", desc: "Complex sales cycles, technical buyers, competitive markets." },
-  { Icon: Stethoscope, title: "Healthcare", desc: "Long procurement, compliance-aware outreach, senior stakeholders." },
-  { Icon: Briefcase, title: "Professional Services", desc: "Consultative selling, referral engines, high-trust positioning." },
-  { Icon: Sparkles, title: "Startups & Scale-ups", desc: "Founder-led motion, first repeatable playbook, board-ready pipeline." },
+  {
+    Icon: Cpu,
+    title: "Technology & SaaS",
+    desc: "Complex sales cycles, technical buyers, competitive markets.",
+  },
+  {
+    Icon: Stethoscope,
+    title: "Healthcare",
+    desc: "Long procurement, compliance-aware outreach, senior stakeholders.",
+  },
+  {
+    Icon: Briefcase,
+    title: "Professional Services",
+    desc: "Consultative selling, referral engines, high-trust positioning.",
+  },
+  {
+    Icon: Sparkles,
+    title: "Startups & Scale-ups",
+    desc: "Founder-led motion, first repeatable playbook, board-ready pipeline.",
+  },
 ];
 
-export function Industries() {
+export function Industries({ compact = false }: { compact?: boolean }) {
   const [idx, setIdx] = useState(0);
   const move = (d: number) => setIdx((v) => (v + d + INDUSTRIES.length) % INDUSTRIES.length);
 
@@ -215,10 +280,18 @@ export function Industries() {
             </h2>
           </SectionReveal>
           <div className="hidden md:flex items-center gap-2">
-            <button onClick={() => move(-1)} className="grid h-11 w-11 place-items-center rounded-full border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white transition-colors" aria-label="Previous">
+            <button
+              onClick={() => move(-1)}
+              className="grid h-11 w-11 place-items-center rounded-full border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white transition-colors"
+              aria-label="Previous"
+            >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <button onClick={() => move(1)} className="grid h-11 w-11 place-items-center rounded-full border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white transition-colors" aria-label="Next">
+            <button
+              onClick={() => move(1)}
+              className="grid h-11 w-11 place-items-center rounded-full border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white transition-colors"
+              aria-label="Next"
+            >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
@@ -238,11 +311,21 @@ export function Industries() {
                     : "bg-brand-ivory/60 border-brand-navy/10 hover:-translate-y-1 hover:bg-brand-ivory"
                 }`}
               >
-                <div className={`mb-8 grid h-12 w-12 place-items-center rounded-xl transition-colors ${active ? "bg-brand-orange text-white" : "bg-brand-navy text-brand-orange"}`}>
+                <div
+                  className={`mb-8 grid h-12 w-12 place-items-center rounded-xl transition-colors ${active ? "bg-brand-orange text-white" : "bg-brand-navy text-brand-orange"}`}
+                >
                   <it.Icon className="h-5 w-5" strokeWidth={2} />
                 </div>
-                <h3 className={`font-display text-lg font-semibold ${active ? "text-white" : "text-brand-navy"}`}>{it.title}</h3>
-                <p className={`mt-3 text-[13.5px] leading-relaxed ${active ? "text-white/70" : "text-brand-ink/65"}`}>{it.desc}</p>
+                <h3
+                  className={`font-display text-lg font-semibold ${active ? "text-white" : "text-brand-navy"}`}
+                >
+                  {it.title}
+                </h3>
+                <p
+                  className={`mt-3 text-[13.5px] leading-relaxed ${active ? "text-white/70" : "text-brand-ink/65"}`}
+                >
+                  {it.desc}
+                </p>
               </button>
             );
           })}
@@ -252,7 +335,10 @@ export function Industries() {
         <div className="mt-10 md:hidden overflow-x-auto snap-x snap-mandatory -mx-[5vw] px-[5vw]">
           <div className="flex gap-4">
             {INDUSTRIES.map((it) => (
-              <div key={it.title} className="snap-start shrink-0 w-[82%] rounded-2xl bg-brand-ivory p-6 border border-brand-navy/10">
+              <div
+                key={it.title}
+                className="snap-start shrink-0 w-[82%] rounded-2xl bg-brand-ivory p-6 border border-brand-navy/10"
+              >
                 <div className="mb-6 grid h-12 w-12 place-items-center rounded-xl bg-brand-navy text-brand-orange">
                   <it.Icon className="h-5 w-5" strokeWidth={2} />
                 </div>
@@ -262,12 +348,17 @@ export function Industries() {
             ))}
           </div>
         </div>
+        {compact && (
+          <SectionReveal className="mt-10">
+            <MagneticButton href="/industries" variant="ghost" className="!px-0">
+              View all industries & clients <ArrowRight className="h-4 w-4" />
+            </MagneticButton>
+          </SectionReveal>
+        )}
       </div>
     </section>
   );
 }
-
-/* ---------- Results / Stats ---------- */
 export function Results() {
   return (
     <section id="results" className="relative bg-brand-navy py-28 md:py-36 overflow-hidden">
@@ -293,9 +384,24 @@ export function Results() {
 
 /* ---------- Testimonials carousel ---------- */
 const TESTIMONIALS = [
-  { quote: "RevEngine-IQ rebuilt our outbound motion in a quarter. We finally have a pipeline our board trusts.", name: "VP of Sales", role: "SaaS platform, Series B" },
-  { quote: "Kristie's team treats our revenue like it's their own. The meetings they book actually turn into deals.", name: "Chief Revenue Officer", role: "Healthcare technology" },
-  { quote: "Senior thinking, senior execution. It felt like adding a fractional CRO — not another vendor.", name: "Founder", role: "Professional services firm" },
+  {
+    quote:
+      "RevEngine-IQ rebuilt our outbound motion in a quarter. We finally have a pipeline our board trusts.",
+    name: "VP of Sales",
+    role: "SaaS platform, Series B",
+  },
+  {
+    quote:
+      "Kristie's team treats our revenue like it's their own. The meetings they book actually turn into deals.",
+    name: "Chief Revenue Officer",
+    role: "Healthcare technology",
+  },
+  {
+    quote:
+      "Senior thinking, senior execution. It felt like adding a fractional CRO — not another vendor.",
+    name: "Founder",
+    role: "Professional services firm",
+  },
 ];
 
 export function Testimonials() {
@@ -313,10 +419,18 @@ export function Testimonials() {
             </h2>
           </SectionReveal>
           <div className="hidden md:flex items-center gap-2">
-            <button onClick={() => move(-1)} className="grid h-11 w-11 place-items-center rounded-full border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white transition-colors" aria-label="Previous">
+            <button
+              onClick={() => move(-1)}
+              className="grid h-11 w-11 place-items-center rounded-full border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white transition-colors"
+              aria-label="Previous"
+            >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <button onClick={() => move(1)} className="grid h-11 w-11 place-items-center rounded-full border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white transition-colors" aria-label="Next">
+            <button
+              onClick={() => move(1)}
+              className="grid h-11 w-11 place-items-center rounded-full border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white transition-colors"
+              aria-label="Next"
+            >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
@@ -332,13 +446,27 @@ export function Testimonials() {
                 transition={{ duration: 0.4 }}
                 className={`rounded-2xl p-8 border transition-all ${active ? "bg-brand-navy text-white border-brand-navy shadow-[0_30px_80px_-30px_rgba(16,20,58,0.5)]" : "bg-white border-brand-navy/10"}`}
               >
-                <Quote className={`h-6 w-6 ${active ? "text-brand-orange" : "text-brand-navy/30"}`} />
-                <p className={`mt-5 text-[16px] leading-relaxed ${active ? "text-white/90" : "text-brand-ink/80"}`}>
+                <Quote
+                  className={`h-6 w-6 ${active ? "text-brand-orange" : "text-brand-navy/30"}`}
+                />
+                <p
+                  className={`mt-5 text-[16px] leading-relaxed ${active ? "text-white/90" : "text-brand-ink/80"}`}
+                >
                   "{t.quote}"
                 </p>
-                <div className={`mt-8 pt-6 border-t ${active ? "border-white/15" : "border-brand-navy/10"}`}>
-                  <div className={`text-[13px] font-semibold ${active ? "text-white" : "text-brand-navy"}`}>{t.name}</div>
-                  <div className={`text-[12px] mt-0.5 ${active ? "text-white/60" : "text-brand-ink/55"}`}>{t.role}</div>
+                <div
+                  className={`mt-8 pt-6 border-t ${active ? "border-white/15" : "border-brand-navy/10"}`}
+                >
+                  <div
+                    className={`text-[13px] font-semibold ${active ? "text-white" : "text-brand-navy"}`}
+                  >
+                    {t.name}
+                  </div>
+                  <div
+                    className={`text-[12px] mt-0.5 ${active ? "text-white/60" : "text-brand-ink/55"}`}
+                  >
+                    {t.role}
+                  </div>
                 </div>
               </motion.div>
             );
@@ -359,43 +487,48 @@ export function Founder() {
             <div className="absolute -inset-4 rounded-3xl bg-brand-orange/20 blur-2xl -z-10 transition-opacity duration-500 group-hover:opacity-90" />
             <div className="relative overflow-hidden rounded-3xl ring-1 ring-brand-navy/10 aspect-[4/5] bg-[#E4E6EB] transition-transform duration-500 group-hover:scale-[1.01]">
               <img
-                src="/avatar-default.svg"
+                src={kristiePhoto}
                 alt="Kristie Morgan, Founder and CEO of RevEngine-IQ"
                 width={400}
                 height={500}
                 loading="lazy"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
             <div className="absolute -bottom-5 -right-5 rounded-2xl bg-brand-navy p-5 text-white shadow-xl transition-transform duration-300 group-hover:-translate-y-1">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-white/50">Founder & CEO</div>
-              <div className="mt-1 font-display text-lg font-semibold">Kristie Morgan</div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-white/50">
+                {FOUNDER.title}
+              </div>
+              <div className="mt-1 font-display text-lg font-semibold">{FOUNDER.name}</div>
             </div>
           </div>
         </SectionReveal>
 
         <SectionReveal className="lg:col-span-7" delay={0.1}>
-          <EyebrowLabel>Meet the founder</EyebrowLabel>
-          <h2 className="mt-5 font-display text-4xl md:text-5xl font-semibold leading-[1.05] text-brand-navy text-balance">
-            Two decades of revenue leadership — now working directly for you.
+          <EyebrowLabel>{FOUNDER.eyebrow}</EyebrowLabel>
+          <h2 className="mt-5 font-display text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] text-brand-navy text-balance">
+            {FOUNDER.heading}
           </h2>
-          <p className="mt-6 text-[16px] leading-relaxed text-brand-ink/75 max-w-2xl">
-            Kristie Morgan founded RevEngine-IQ to bring boutique, senior-led revenue expertise to B2B companies that outgrew their old sales motion. She personally leads every engagement — from strategy to execution — and stakes her reputation on the pipeline her team delivers.
-          </p>
+          {FOUNDER.bio.map((p) => (
+            <p
+              key={p.slice(0, 24)}
+              className="mt-6 text-[16px] leading-relaxed text-brand-ink/75 max-w-2xl"
+            >
+              {p}
+            </p>
+          ))}
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-5 max-w-xl">
-            {[
-              { k: "25+ yrs", l: "Sales leadership" },
-              { k: "B2B focus", l: "Complex cycles" },
-              { k: "Nationwide", l: "US coverage" },
-            ].map((s) => (
+            {FOUNDER.stats.map((s) => (
               <div key={s.l} className="border-l-2 border-brand-orange pl-4">
                 <div className="font-display text-xl font-semibold text-brand-navy">{s.k}</div>
-                <div className="text-[12px] uppercase tracking-[0.14em] text-brand-ink/55 mt-1">{s.l}</div>
+                <div className="text-[12px] uppercase tracking-[0.14em] text-brand-ink/55 mt-1">
+                  {s.l}
+                </div>
               </div>
             ))}
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <MagneticButton href="#contact" variant="primary">
+            <MagneticButton href="/contact" variant="primary">
               Talk with Kristie <ArrowRight className="h-4 w-4" />
             </MagneticButton>
             <a

@@ -1,7 +1,23 @@
-import { motion, useInView, useMotionValue, useSpring, useTransform, type Variants } from "framer-motion";
+import { Link } from "@tanstack/react-router";
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  type Variants,
+} from "framer-motion";
 import { useEffect, useRef, type ReactNode, type MouseEvent } from "react";
 
-export function SectionReveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function SectionReveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const variants: Variants = {
@@ -9,7 +25,13 @@ export function SectionReveal({ children, className, delay = 0 }: { children: Re
     show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay } },
   };
   return (
-    <motion.div ref={ref} variants={variants} initial="hidden" animate={inView ? "show" : "hidden"} className={className}>
+    <motion.div
+      ref={ref}
+      variants={variants}
+      initial="hidden"
+      animate={inView ? "show" : "hidden"}
+      className={className}
+    >
       {children}
     </motion.div>
   );
@@ -26,7 +48,7 @@ export function MagneticButton({
   children: ReactNode;
   href?: string;
   onClick?: () => void;
-  variant?: "primary" | "ghost" | "outline";
+  variant?: "primary" | "ghost" | "outline" | "outlineDark";
   className?: string;
   type?: "button" | "submit";
 }) {
@@ -55,6 +77,8 @@ export function MagneticButton({
       "bg-brand-orange text-white hover:bg-brand-orange-2 shadow-[0_10px_30px_-10px_rgba(244,122,32,0.55)] hover:shadow-[0_16px_40px_-10px_rgba(244,122,32,0.7)] hover:-translate-y-0.5",
     outline:
       "border border-white/25 text-white hover:bg-white/10 hover:border-white/45 hover:-translate-y-0.5",
+    outlineDark:
+      "border border-brand-navy/20 text-brand-navy hover:bg-brand-navy hover:text-white hover:border-brand-navy hover:-translate-y-0.5",
     ghost: "text-brand-navy hover:text-brand-orange",
   };
 
@@ -75,6 +99,16 @@ export function MagneticButton({
 
   if (href) {
     const isHash = href.startsWith("#");
+    const isRoute = href.startsWith("/");
+
+    if (isRoute) {
+      return (
+        <Link to={href} onClick={onClick}>
+          {inner}
+        </Link>
+      );
+    }
+
     return (
       <a
         href={href}
@@ -97,7 +131,15 @@ export function MagneticButton({
   );
 }
 
-export function StatCounter({ value, suffix = "", label }: { value: number; suffix?: string; label: string }) {
+export function StatCounter({
+  value,
+  suffix = "",
+  label,
+}: {
+  value: number;
+  suffix?: string;
+  label: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const mv = useMotionValue(0);
@@ -109,10 +151,15 @@ export function StatCounter({ value, suffix = "", label }: { value: number; suff
   return (
     <div className="flex flex-col">
       <div className="flex items-baseline gap-1">
-        <motion.span ref={ref} className="font-display text-5xl md:text-6xl font-semibold tracking-tight text-white">
+        <motion.span
+          ref={ref}
+          className="font-display text-5xl md:text-6xl font-semibold tracking-tight text-white"
+        >
           {display}
         </motion.span>
-        <span className="font-display text-3xl md:text-4xl font-semibold text-brand-orange">{suffix}</span>
+        <span className="font-display text-3xl md:text-4xl font-semibold text-brand-orange">
+          {suffix}
+        </span>
       </div>
       <span className="mt-3 text-sm uppercase tracking-[0.15em] text-white/60">{label}</span>
     </div>
