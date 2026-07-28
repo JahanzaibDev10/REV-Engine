@@ -44,8 +44,8 @@ export const REVENUE_HERO = {
   heading: "Find the revenue already hiding in your pipeline.",
   description:
     "RevEngine-IQ identifies revenue leakage, reactivates dormant opportunities, accelerates stalled deals, and builds new outbound pipeline through a combination of revenue intelligence and hands-on execution.",
-  primaryCta: { label: "Request a Revenue Assessment", href: "/contact" },
-  secondaryCta: { label: "Explore Our Services", href: "/solutions#revenue-portfolio" },
+  primaryCta: { label: "Request a Revenue Assessment", href: "#contact" },
+  secondaryCta: { label: "Explore Our Services", href: "#revenue-portfolio" },
 } as const;
 
 export const SERVICE_PAGE_HERO = {
@@ -122,7 +122,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Potential recoverable revenue",
         ],
         deliverable: "Hidden Pipeline Findings Report",
-        cta: { label: "Assess My Pipeline", href: "/contact" },
+        cta: { label: "Assess My Pipeline", href: "#contact" },
       },
       {
         id: "crm-revenue-audit",
@@ -175,7 +175,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
         deliverable: "Your Revenue Risk Report",
         supportingText:
           "Summarizes revenue leakage, pipeline risks, CRM process gaps, priority opportunities, and recommended corrective actions.",
-        cta: { label: "Request a CRM Revenue Audit", href: "/contact" },
+        cta: { label: "Request a CRM Revenue Audit", href: "#contact" },
       },
     ],
   },
@@ -201,7 +201,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Pipeline updates",
           "Recovery reporting",
         ],
-        cta: { label: "Discuss a Managed Recovery Program", href: "/contact" },
+        cta: { label: "Discuss a Managed Recovery Program", href: "#contact" },
       },
       {
         id: "pipeline-reactivation",
@@ -220,7 +220,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Update CRM activity",
           "Push relevant opportunities back into the active pipeline",
         ],
-        cta: { label: "Reactivate My Pipeline", href: "/contact" },
+        cta: { label: "Reactivate My Pipeline", href: "#contact" },
       },
       {
         id: "pipeline-acceleration",
@@ -248,7 +248,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
         quote: "We don't only generate pipeline. We help you convert existing pipeline faster.",
         supportingText:
           "We do not promise that every stalled opportunity will close — outcomes depend on deal quality, timing, and client collaboration.",
-        cta: { label: "Accelerate Stalled Deals", href: "/contact" },
+        cta: { label: "Accelerate Stalled Deals", href: "#contact" },
       },
       {
         id: "revenue-recovery-program",
@@ -264,7 +264,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Track meetings and pipeline movement",
           "Deliver performance insights",
         ],
-        cta: { label: "Start Revenue Recovery", href: "/contact" },
+        cta: { label: "Start Revenue Recovery", href: "#contact" },
       },
     ],
   },
@@ -287,7 +287,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Outreach campaign support",
           "Lead qualification",
         ],
-        cta: { label: "Build New Pipeline", href: "/contact" },
+        cta: { label: "Build New Pipeline", href: "#contact" },
       },
       {
         id: "appointment-setting",
@@ -302,7 +302,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Calendar booking",
           "Meeting handoff",
         ],
-        cta: { label: "Build New Pipeline", href: "/contact" },
+        cta: { label: "Build New Pipeline", href: "#contact" },
       },
       {
         id: "sdr-as-a-service",
@@ -318,7 +318,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Appointment scheduling",
           "Reporting",
         ],
-        cta: { label: "Build New Pipeline", href: "/contact" },
+        cta: { label: "Build New Pipeline", href: "#contact" },
       },
       {
         id: "outbound-pipeline",
@@ -333,7 +333,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Opportunity creation",
           "Pipeline reporting",
         ],
-        cta: { label: "Build New Pipeline", href: "/contact" },
+        cta: { label: "Build New Pipeline", href: "#contact" },
       },
     ],
   },
@@ -358,7 +358,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Sales accountability",
         ],
         deliverable: "Revenue Execution Scorecard™",
-        cta: { label: "Request a Revenue Assessment", href: "/contact" },
+        cta: { label: "Request a Revenue Assessment", href: "#contact" },
       },
       {
         id: "sales-process-audit",
@@ -378,7 +378,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
         deliverable: "Revenue Execution Scorecard™",
         supportingText:
           "Includes current-state findings, process risks, priority recommendations, an implementation roadmap, and suggested 30-, 60-, and 90-day actions.",
-        cta: { label: "Audit My Sales Process", href: "/contact" },
+        cta: { label: "Audit My Sales Process", href: "#contact" },
       },
       {
         id: "forecast-accuracy-review",
@@ -396,7 +396,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Missing activity",
           "Management visibility",
         ],
-        cta: { label: "Review My Forecast", href: "/contact" },
+        cta: { label: "Review My Forecast", href: "#contact" },
       },
       {
         id: "account-expansion-audit",
@@ -413,7 +413,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Product or service adoption gaps",
           "Renewal risks",
         ],
-        cta: { label: "Find Expansion Revenue", href: "/contact" },
+        cta: { label: "Find Expansion Revenue", href: "#contact" },
       },
     ],
   },
@@ -443,7 +443,7 @@ export const AI_REVENUE_SECTION = {
     { days: "60 Days", label: "Reactivate and accelerate" },
     { days: "90 Days", label: "Optimize and measure" },
   ],
-  cta: { label: "Get a Revenue Recovery Blueprint", href: "/contact" },
+  cta: { label: "Get a Revenue Recovery Blueprint", href: "#contact" },
 } as const;
 
 export const REVENUE_PROCESS_STEPS = [
@@ -530,15 +530,15 @@ export const SERVICE_FAQS: FaqItem[] = [
 ];
 
 export const SERVICE_NAV = [
-  { label: "Hidden Pipeline Assessment", href: "/solutions#hidden-pipeline-assessment" },
-  { label: "CRM Revenue Optimization Audit", href: "/solutions#crm-revenue-audit" },
-  { label: "Revenue Recovery", href: "/solutions#revenue-recovery-program" },
-  { label: "Pipeline Reactivation", href: "/solutions#pipeline-reactivation" },
-  { label: "Pipeline Acceleration", href: "/solutions#pipeline-acceleration" },
-  { label: "B2B Lead Generation", href: "/solutions#b2b-lead-generation" },
-  { label: "Appointment Setting", href: "/solutions#appointment-setting" },
-  { label: "SDR-as-a-Service", href: "/solutions#sdr-as-a-service" },
-  { label: "Strategic Revenue Audits", href: "/solutions#strategic-revenue" },
+  { label: "Hidden Pipeline Assessment", href: "#hidden-pipeline-assessment" },
+  { label: "CRM Revenue Optimization Audit", href: "#crm-revenue-audit" },
+  { label: "Revenue Recovery", href: "#revenue-recovery-program" },
+  { label: "Pipeline Reactivation", href: "#pipeline-reactivation" },
+  { label: "Pipeline Acceleration", href: "#pipeline-acceleration" },
+  { label: "B2B Lead Generation", href: "#b2b-lead-generation" },
+  { label: "Appointment Setting", href: "#appointment-setting" },
+  { label: "SDR-as-a-Service", href: "#sdr-as-a-service" },
+  { label: "Strategic Revenue Audits", href: "#strategic-revenue" },
 ] as const;
 
 export const CATEGORY_NAV = [
@@ -554,6 +554,6 @@ export const PILOT_PROGRAMME = {
   heading: "Limited pilot engagements now available.",
   description:
     "Selected revenue intelligence and recovery services are open as customized pilot engagements — assessment followed by an implementation roadmap, with optional managed execution.",
-  primaryCta: { label: "Request a Revenue Assessment", href: "/contact" },
-  secondaryCta: { label: "Book a Strategy Call", href: "/contact" },
+  primaryCta: { label: "Request a Revenue Assessment", href: "#contact" },
+  secondaryCta: { label: "Book a Strategy Call", href: "#contact" },
 } as const;

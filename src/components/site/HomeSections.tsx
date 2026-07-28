@@ -1,8 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, Target, Shield, TrendingUp, Users, Zap, BarChart3 } from "lucide-react";
+import { ArrowRight, Target, Shield, TrendingUp, Users, Zap, BarChart3, CheckCircle2, ExternalLink, Sparkles, CalendarCheck, Search, Compass } from "lucide-react";
 import kristiePhoto from "@/assets/kristie-morgan.jpg";
-import { ABOUT_CONTENT, FOUNDER, SPECIALIZATIONS } from "@/data/site-content";
-import { EyebrowLabel, MagneticButton, SectionReveal } from "./primitives";
+import { ABOUT_CONTENT, CORE_SERVICES, FOUNDER, INDUSTRIES_CONTENT, SITE, SPECIALIZATIONS, TEAM } from "@/data/site-content";
+import { EyebrowLabel, MagneticButton, SectionReveal, StatCounter } from "./primitives";
 
 const WHY_ICONS = [Target, Shield, TrendingUp, Users, Zap, BarChart3];
 
@@ -57,7 +56,7 @@ export function HomeEvolutionSection() {
               {p}
             </p>
           ))}
-          <MagneticButton href="/about" variant="ghost" className="mt-8 !px-0">
+          <MagneticButton href="#about" variant="ghost" className="mt-8 !px-0">
             Read our full story <ArrowRight className="h-4 w-4" />
           </MagneticButton>
         </SectionReveal>
@@ -88,17 +87,34 @@ export function HomeEvolutionSection() {
 }
 
 export function HomeSpecializationsStrip() {
+  const items = [...SPECIALIZATIONS, ...SPECIALIZATIONS];
+
   return (
-    <section className="border-y border-brand-navy/8 bg-white py-6 sm:py-8">
-      <div className="container-x">
-        <p className="text-center text-[11px] uppercase tracking-[0.2em] text-brand-ink/45 font-semibold mb-4">
+    <section className="border-y border-brand-navy/8 bg-white py-5 sm:py-6 overflow-hidden">
+      <div className="container-x mb-4">
+        <p className="text-center text-[11px] uppercase tracking-[0.2em] text-brand-ink/45 font-semibold">
           Industries we serve
         </p>
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
-          {SPECIALIZATIONS.map((s) => (
+      </div>
+      <div className="relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="flex min-w-full shrink-0 animate-[marquee_28s_linear_infinite] gap-3 px-2">
+          {items.map((s, i) => (
             <span
-              key={s}
-              className="rounded-full border border-brand-navy/10 bg-brand-ivory/80 px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-[12px] font-medium text-brand-navy"
+              key={`${s}-${i}`}
+              className="shrink-0 rounded-full border border-brand-navy/10 bg-brand-ivory/80 px-4 py-2 text-[11px] sm:text-[12px] font-medium text-brand-navy whitespace-nowrap"
+            >
+              {s}
+            </span>
+          ))}
+        </div>
+        <div
+          className="flex min-w-full shrink-0 animate-[marquee_28s_linear_infinite] gap-3 px-2"
+          aria-hidden="true"
+        >
+          {items.map((s, i) => (
+            <span
+              key={`dup-${s}-${i}`}
+              className="shrink-0 rounded-full border border-brand-navy/10 bg-brand-ivory/80 px-4 py-2 text-[11px] sm:text-[12px] font-medium text-brand-navy whitespace-nowrap"
             >
               {s}
             </span>
@@ -122,15 +138,12 @@ export function HomeFounderPreview() {
             {FOUNDER.bio[0]}
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <MagneticButton href="/team" variant="primary">
+            <MagneticButton href="#team" variant="primary">
               Meet Kristie <ArrowRight className="h-4 w-4" />
             </MagneticButton>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-brand-navy/20 px-6 py-3 text-[13px] font-semibold text-brand-navy transition-colors hover:bg-brand-navy hover:text-white sm:text-[14px]"
-            >
+            <MagneticButton href="#contact" variant="outlineDark">
               Book a call
-            </Link>
+            </MagneticButton>
           </div>
         </div>
 
@@ -184,14 +197,14 @@ export function HomeRevenueTeaser() {
             </SectionReveal>
             <SectionReveal delay={0.1} className="flex flex-col sm:flex-row lg:flex-col gap-3">
               <MagneticButton
-                href="/solutions#revenue-portfolio"
+                href="#revenue-portfolio"
                 variant="primary"
                 className="w-full sm:w-auto lg:w-full justify-center"
               >
                 Explore Our Services <ArrowRight className="h-4 w-4" />
               </MagneticButton>
               <MagneticButton
-                href="/contact"
+                href="#contact"
                 variant="outlineDark"
                 className="w-full sm:w-auto lg:w-full justify-center"
               >
@@ -200,6 +213,244 @@ export function HomeRevenueTeaser() {
             </SectionReveal>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const ENGAGEMENT_POINTS = [
+  "Built around your CRM and sales process",
+  "Assessment followed by an implementation roadmap",
+  "Optional managed execution after the plan is clear",
+  "No guaranteed revenue or closed-deal promises",
+] as const;
+
+const CORE_SERVICE_ICONS = [Target, CalendarCheck, Zap, Search, Compass, TrendingUp];
+
+export function HomeStatsBanner() {
+  return (
+    <section className="relative bg-brand-navy py-[clamp(3rem,8vw,5rem)] overflow-hidden">
+      <div className="absolute inset-0 opacity-50 bg-[radial-gradient(50rem_25rem_at_10%_0%,#1a1f5c_0%,transparent_60%),radial-gradient(40rem_20rem_at_90%_100%,rgba(244,122,32,0.35)_0%,transparent_60%)]" />
+      <div className="container-x relative">
+        <SectionReveal className="max-w-2xl mx-auto text-center mb-12">
+          <EyebrowLabel>Built for B2B revenue teams</EyebrowLabel>
+          <h2 className="mt-5 font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold leading-[1.08] text-white text-balance">
+            Intelligence-first execution with founder-led oversight.
+          </h2>
+        </SectionReveal>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+          <StatCounter value={35} suffix="+" label="Years of expertise" />
+          <StatCounter value={6} label="Core verticals" />
+          <StatCounter value={50} label="States served" />
+          <StatCounter value={1} label="Business day response" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeCoreServicesGrid() {
+  return (
+    <section className="relative bg-white py-[clamp(3rem,7vw,5.5rem)]">
+      <div className="container-x">
+        <SectionReveal className="max-w-2xl mx-auto text-center mb-10">
+          <EyebrowLabel>What we deliver</EyebrowLabel>
+          <h2 className="mt-5 font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold text-brand-navy text-balance">
+            End-to-end revenue execution under one roof.
+          </h2>
+        </SectionReveal>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {CORE_SERVICES.map((service, i) => {
+            const Icon = CORE_SERVICE_ICONS[i] ?? Sparkles;
+            return (
+              <SectionReveal key={service} delay={i * 0.06}>
+                <div className="group h-full rounded-2xl border border-brand-navy/10 bg-brand-ivory/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/30 hover:shadow-[0_24px_60px_-30px_rgba(16,20,58,0.35)]">
+                  <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-navy text-brand-orange transition-colors group-hover:bg-brand-orange group-hover:text-white">
+                    <Icon className="h-5 w-5" strokeWidth={2} />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-brand-navy">{service}</h3>
+                </div>
+              </SectionReveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeEngagementSection() {
+  return (
+    <section id="how-it-works" className="relative bg-brand-ivory py-[clamp(3.5rem,9vw,7rem)]">
+      <div className="container-x grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <SectionReveal>
+          <EyebrowLabel>How it works</EyebrowLabel>
+          <h2 className="mt-5 font-display text-[clamp(1.75rem,4.5vw,2.75rem)] font-semibold leading-[1.08] text-brand-navy text-balance">
+            Revenue intelligence before revenue execution.
+          </h2>
+          <p className="mt-5 text-[15px] leading-relaxed text-brand-ink/70">
+            Most providers start with more outreach. We begin by examining where revenue is being
+            lost, delayed, overlooked, or inaccurately forecasted — then execute only where it
+            creates the most value.
+          </p>
+          <ul className="mt-6 space-y-3">
+            {ENGAGEMENT_POINTS.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-[14px] text-brand-ink/75">
+                <CheckCircle2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <MagneticButton href="#contact" variant="primary">
+              Request a Revenue Assessment <ArrowRight className="h-4 w-4" />
+            </MagneticButton>
+            <MagneticButton href="#revenue-portfolio" variant="outlineDark">
+              Explore Our Services
+            </MagneticButton>
+          </div>
+        </SectionReveal>
+        <SectionReveal delay={0.1}>
+          <div className="relative">
+            <div className="absolute -inset-3 rounded-3xl bg-brand-orange/10 blur-2xl" aria-hidden="true" />
+            <div className="relative rounded-3xl border border-brand-navy/10 bg-white p-8 shadow-[0_30px_80px_-40px_rgba(16,20,58,0.35)]">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-brand-orange font-semibold">
+                Engagement path
+              </p>
+              <div className="mt-6 space-y-4">
+                {["Assess", "Prioritize", "Plan", "Execute", "Measure"].map((step, i) => (
+                  <div key={step} className="flex items-center gap-4">
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-navy text-sm font-semibold text-brand-orange">
+                      {String(i + 1).padStart(2, "0")}
+                    </div>
+                    <div className="flex-1 border-b border-brand-navy/8 pb-4">
+                      <p className="font-display text-lg font-semibold text-brand-navy">{step}</p>
+                      <p className="text-[13px] text-brand-ink/55">
+                        {i === 0 && "CRM audit & pipeline diagnostics"}
+                        {i === 1 && "Rank recoverable opportunities"}
+                        {i === 2 && "Blueprint with clear milestones"}
+                        {i === 3 && "Recovery, acceleration, or outbound"}
+                        {i === 4 && "Pipeline movement & forecast clarity"}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+  );
+}
+
+export function HomeIndustriesDetail() {
+  return (
+    <section className="relative bg-brand-ivory py-[clamp(3rem,8vw,5.5rem)]">
+      <div className="container-x">
+        <SectionReveal className="max-w-2xl mb-10">
+          <EyebrowLabel>{INDUSTRIES_CONTENT.eyebrow}</EyebrowLabel>
+          <h2 className="mt-5 font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold text-brand-navy">
+            Deep expertise across complex B2B categories.
+          </h2>
+        </SectionReveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {INDUSTRIES_CONTENT.items.map((item, i) => (
+            <SectionReveal key={item.title} delay={i * 0.06}>
+              <div className="group h-full rounded-2xl border border-brand-navy/10 bg-white p-6 transition-all hover:-translate-y-1 hover:border-brand-orange/25 hover:shadow-[0_25px_60px_-30px_rgba(16,20,58,0.3)]">
+                <div className="mb-4 h-1 w-10 rounded-full bg-brand-orange transition-all group-hover:w-16" />
+                <h3 className="font-display text-lg font-semibold text-brand-navy">{item.title}</h3>
+                <p className="mt-3 text-[14px] leading-relaxed text-brand-ink/70">{item.desc}</p>
+              </div>
+            </SectionReveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeTeamSection() {
+  return (
+    <section id="team" className="relative bg-brand-ivory py-[clamp(4rem,10vw,9rem)]">
+      <div className="container-x">
+        <SectionReveal className="max-w-2xl mb-12">
+          <EyebrowLabel>{TEAM.eyebrow}</EyebrowLabel>
+          <h2 className="mt-5 font-display text-[clamp(2rem,5vw,2.75rem)] font-semibold text-brand-navy">
+            {TEAM.heading}
+          </h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-brand-ink/70">{TEAM.description}</p>
+        </SectionReveal>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {TEAM.members.map((member, i) => (
+            <SectionReveal key={member.name} delay={i * 0.08}>
+              <article
+                className={`flex h-full flex-col rounded-2xl border p-6 transition-all hover:-translate-y-1 hover:shadow-[0_25px_60px_-30px_rgba(16,20,58,0.35)] ${
+                  member.featured
+                    ? "border-brand-orange/30 bg-white ring-1 ring-brand-orange/20"
+                    : "border-brand-navy/10 bg-white"
+                }`}
+              >
+                <div
+                  className={`mb-5 grid h-12 w-12 place-items-center rounded-xl ${
+                    member.featured
+                      ? "bg-brand-orange text-white"
+                      : "bg-brand-navy text-brand-orange"
+                  }`}
+                  aria-hidden="true"
+                >
+                  <Users className="h-5 w-5" strokeWidth={2} />
+                </div>
+                <h3 className="font-display text-lg font-semibold text-brand-navy">{member.name}</h3>
+                <p className="mt-1 text-[12px] uppercase tracking-[0.14em] text-brand-orange font-semibold">
+                  {member.role}
+                </p>
+                <p className="mt-3 text-[14px] leading-relaxed text-brand-ink/70">{member.bio}</p>
+              </article>
+            </SectionReveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeFeaturedArticle() {
+  return (
+    <section className="relative bg-white py-[clamp(3rem,7vw,5.5rem)]">
+      <div className="container-x">
+        <SectionReveal>
+          <div className="relative overflow-hidden rounded-3xl border border-brand-navy/10 bg-gradient-to-br from-brand-navy via-[#151a4a] to-[#0d1030] p-8 sm:p-12">
+            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(40rem_20rem_at_100%_0%,rgba(244,122,32,0.4)_0%,transparent_60%)]" />
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8">
+                <EyebrowLabel>Featured in Business Now</EyebrowLabel>
+                <h2 className="mt-5 font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-[1.12] text-white text-balance">
+                  Building predictable revenue through trust and leadership.
+                </h2>
+                <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70">
+                  Kristie Morgan shares how RevEngine-IQ helps B2B teams create intentional
+                  conversations that convert — combining decades of sales leadership with modern
+                  revenue intelligence.
+                </p>
+              </div>
+              <div className="lg:col-span-4 flex lg:justify-end">
+                <a
+                  href={SITE.featuredArticle}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-orange px-6 py-3.5 text-[14px] font-semibold text-white transition-all hover:bg-brand-orange-2 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-10px_rgba(244,122,32,0.7)]"
+                >
+                  Read the feature <ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </SectionReveal>
       </div>
     </section>
   );

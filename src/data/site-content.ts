@@ -24,8 +24,8 @@ export const HOME_HERO = {
     "RevEngine-IQ identifies revenue leakage, reactivates dormant opportunities, accelerates stalled deals, and builds new outbound pipeline through a combination of revenue intelligence and hands-on execution.",
   supportLine:
     "From CRM audits to fully managed pipeline recovery and outbound lead generation.",
-  primaryCta: { label: "Request a Revenue Assessment", href: "/contact" },
-  secondaryCta: { label: "Explore Our Services", href: "/solutions" },
+  primaryCta: { label: "Request a Revenue Assessment", href: "#contact" },
+  secondaryCta: { label: "Explore Our Services", href: "#revenue-portfolio" },
   stats: [
     { k: "Lillington, NC", v: "Serving nationwide" },
     { k: "35+ years", v: "Human-driven conversations" },

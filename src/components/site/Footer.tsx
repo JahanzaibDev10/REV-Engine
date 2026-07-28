@@ -4,19 +4,43 @@ import { BrandLogo } from "./BrandLogo";
 import { SITE } from "@/data/site-content";
 
 const NAV = [
-  { label: "Home", to: "/" as const },
-  { label: "About Us", to: "/about" as const },
-  { label: "Our Team", to: "/team" as const },
-  { label: "Services", to: "/solutions" as const },
-  { label: "How It Works", to: "/how-it-works" as const },
-  { label: "Industries", to: "/industries" as const },
-  { label: "Contact", to: "/contact" as const },
+  { label: "Home", href: "#" },
+  { label: "About Us", href: "#about" },
+  { label: "Our Team", href: "#team" },
+  { label: "Services", href: "#revenue-portfolio" },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "Industries", href: "#industries" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const LEGAL = [
   { label: "Privacy Policy", to: "/privacy" as const },
   { label: "Terms and Conditions", to: "/terms" as const },
 ];
+
+function FooterAnchor({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={`/${href}`}
+      className="text-[14px] text-white/70 hover:text-brand-orange transition-colors duration-300"
+      onClick={(e) => {
+        if (href.startsWith("#")) {
+          e.preventDefault();
+          const id = href.slice(1);
+          if (window.location.pathname === "/") {
+            if (!id) window.scrollTo({ top: 0, behavior: "smooth" });
+            else document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            window.history.replaceState(null, "", id ? `#${id}` : "/");
+          } else {
+            window.location.href = `/${href}`;
+          }
+        }
+      }}
+    >
+      {children}
+    </a>
+  );
+}
 
 export function Footer() {
   return (
@@ -52,13 +76,8 @@ export function Footer() {
           </div>
           <ul className="mt-5 space-y-3">
             {NAV.map((n) => (
-              <li key={`${n.label}-${n.to}`}>
-                <Link
-                  to={n.to}
-                  className="text-[14px] text-white/70 hover:text-brand-orange transition-colors duration-300"
-                >
-                  {n.label}
-                </Link>
+              <li key={n.href}>
+                <FooterAnchor href={n.href}>{n.label}</FooterAnchor>
               </li>
             ))}
           </ul>

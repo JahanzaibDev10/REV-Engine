@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionReveal } from "@/components/site/primitives";
@@ -24,9 +24,9 @@ function TermsPage() {
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-brand-ink/75">
               Questions?{" "}
-              <Link to="/contact" className="font-semibold text-brand-orange hover:text-brand-navy">
+              <a href="/#contact" className="font-semibold text-brand-orange hover:text-brand-navy">
                 Contact us
-              </Link>
+              </a>
               .
             </p>
           </SectionReveal>

@@ -51,7 +51,7 @@ export function About({ compact = false }: { compact?: boolean }) {
             ))}
           </ul>
           {!compact && (
-            <MagneticButton href="/about" variant="ghost" className="mt-8 !px-0">
+            <MagneticButton href="#about" variant="ghost" className="mt-8 !px-0">
               Learn more about us <ArrowRight className="h-4 w-4" />
             </MagneticButton>
           )}
@@ -164,7 +164,7 @@ export function Services({ compact = false }: { compact?: boolean }) {
         </div>
         {compact && (
           <SectionReveal className="mt-10">
-            <MagneticButton href="/solutions" variant="ghost" className="!px-0">
+            <MagneticButton href="#revenue-portfolio" variant="ghost" className="!px-0">
               Explore revenue intelligence services <ArrowRight className="h-4 w-4" />
             </MagneticButton>
           </SectionReveal>
@@ -350,7 +350,7 @@ export function Industries({ compact = false }: { compact?: boolean }) {
         </div>
         {compact && (
           <SectionReveal className="mt-10">
-            <MagneticButton href="/industries" variant="ghost" className="!px-0">
+            <MagneticButton href="#industries" variant="ghost" className="!px-0">
               View all industries & clients <ArrowRight className="h-4 w-4" />
             </MagneticButton>
           </SectionReveal>
@@ -533,7 +533,7 @@ export function Founder() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <MagneticButton href="/contact" variant="primary">
+            <MagneticButton href="#contact" variant="primary">
               Talk with Kristie <ArrowRight className="h-4 w-4" />
             </MagneticButton>
             <a
