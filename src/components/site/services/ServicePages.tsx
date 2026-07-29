@@ -15,8 +15,9 @@ export function ServicesOverviewPage() {
         <div className="container-x">
           <SectionReveal className="mx-auto max-w-3xl text-center">
             <p className="text-[15px] leading-relaxed text-brand-ink/70">
-              Start with an audit or assessment when you need clarity. Move into recovery,
-              consulting, or acceleration when you need the work done — and the pipeline improved.
+              Start with Pipeline Creation and Activation when you need net-new qualified
+              opportunities. Move into Acceleration and Execution when you need velocity and
+              measurable revenue outcomes.
             </p>
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <MagneticButton href={primaryCta.href} variant="primary">
@@ -56,9 +57,9 @@ export function ServicesOverviewPage() {
 
       <CTASection
         variant="navy"
-        eyebrow="Ready to recover revenue?"
+        eyebrow="Ready to grow pipeline?"
         heading="Book an Assessment or Request a Revenue Audit."
-        description="Tell us what’s stuck in your CRM or pipeline. We’ll recommend the right package — audit, recovery, consulting, or acceleration."
+        description="Tell us about your pipeline goals. We'll recommend the right mix of Creation, Activation, Acceleration, and Execution."
         primaryCta={primaryCta}
         secondaryCta={secondaryCta}
       />
@@ -81,7 +82,7 @@ export function ServiceDetailPage({ service }: { service: MajorService }) {
           <SectionReveal className="lg:col-span-7">
             <EyebrowLabel>What we examine & execute</EyebrowLabel>
             <h2 className="mt-5 font-display text-[clamp(1.6rem,3.5vw,2.25rem)] font-semibold text-brand-navy text-balance">
-              Built for revenue recovery and pipeline improvement.
+              Built for Pipeline Creation, Activation, Acceleration, and Execution.
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-brand-ink/70">{service.summary}</p>
             <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">

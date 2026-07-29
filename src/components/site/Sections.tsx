@@ -99,21 +99,27 @@ export function About({ compact = false }: { compact?: boolean }) {
 const SERVICES = [
   {
     Icon: Target,
-    title: "Lead Generation",
-    desc: "Precision-targeted outbound and multi-channel prospecting that puts qualified buyers in your funnel — not tire kickers.",
-    features: ["ICP research", "Multi-channel sequences", "Enrichment & scoring"],
+    title: "Pipeline Creation",
+    desc: "Pipeline Creation is the development of new sales opportunities through proactive prospect identification and engagement.",
+    features: ["Prospect list building", "Multi-channel outreach", "First meetings booked"],
   },
   {
     Icon: CalendarCheck,
-    title: "Appointment Setting",
-    desc: "Human-led SDR execution that turns interest into calendar-confirmed meetings your closers actually want to take.",
-    features: ["Vetted meetings", "Calendar handoff", "No-show recovery"],
+    title: "Pipeline Activation",
+    desc: "Pipeline Activation transforms potential buyers into qualified sales opportunities through engagement, qualification, and meaningful sales conversations.",
+    features: ["Qualification calls", "Discovery conversations", "Meeting scheduling"],
   },
   {
     Icon: TrendingUp,
-    title: "Sales Optimization",
-    desc: "Process, playbooks, and coaching that raise conversion at every stage — from first touch to signed contract.",
-    features: ["Playbook design", "Rep enablement", "Conversion tuning"],
+    title: "Pipeline Acceleration",
+    desc: "Pipeline Acceleration helps qualified opportunities advance through the sales process more efficiently, increasing pipeline velocity and revenue potential.",
+    features: ["Appointment setting", "Follow-up campaigns", "Opportunity nurturing"],
+  },
+  {
+    Icon: Rocket,
+    title: "Pipeline Execution",
+    desc: "Pipeline Execution is the disciplined delivery of sales and prospecting activities that transform pipeline strategy into measurable revenue results.",
+    features: ["SDR execution", "CRM management", "Performance reporting"],
   },
 ];
 
@@ -124,15 +130,17 @@ export function Services({ compact = false }: { compact?: boolean }) {
         <SectionReveal className="max-w-2xl">
           <EyebrowLabel>Our Solutions</EyebrowLabel>
           <h2 className="mt-5 font-display text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] text-brand-navy text-balance">
-            Strategic B2B lead generation and appointment setting.
+            We don't just book appointments. We create, activate, accelerate, and execute revenue
+            pipeline.
           </h2>
           <p className="mt-5 text-[16px] text-brand-ink/70">
-            Premium B2B lead generation and appointment setting — smart, targeted outreach that
-            fills your pipeline. Engineered for modern revenue teams.
+            RevEngine-IQ provides Pipeline Creation, Pipeline Activation, Pipeline Acceleration, and
+            Pipeline Execution services that help organizations generate qualified opportunities,
+            accelerate sales cycles, and drive predictable revenue growth.
           </p>
         </SectionReveal>
 
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {SERVICES.map((s, i) => (
             <SectionReveal key={s.title} delay={i * 0.08}>
               <div className="group relative h-full rounded-2xl border border-brand-navy/10 bg-brand-ivory/60 p-7 transition-all duration-500 hover:-translate-y-1.5 hover:bg-white hover:shadow-[0_30px_80px_-40px_rgba(16,20,58,0.45)] hover:border-brand-orange/30">
@@ -179,7 +187,7 @@ const STEPS = [
     Icon: Compass,
     k: "02",
     title: "Strategize",
-    desc: "A tailored playbook — channels, messaging, cadences, and measurement all in one plan.",
+    desc: "A tailored playbook - channels, messaging, cadences, and measurement all in one plan.",
   },
   {
     Icon: Rocket,
@@ -191,7 +199,7 @@ const STEPS = [
     Icon: Gauge,
     k: "04",
     title: "Optimize",
-    desc: "Continuous tuning against pipeline data — because a revenue engine is never 'done'.",
+    desc: "Continuous tuning against pipeline data - because a revenue engine is never 'done'.",
   },
 ];
 
@@ -391,7 +399,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "Senior thinking, senior execution. It felt like adding a fractional CRO — not another vendor.",
+      "Senior thinking, senior execution. It felt like adding a fractional CRO - not another vendor.",
     name: "Founder",
     role: "Professional services firm",
   },

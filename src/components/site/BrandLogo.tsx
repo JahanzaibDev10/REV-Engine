@@ -4,7 +4,7 @@ export function BrandLogo({
   className = "",
   variant = "default",
 }: {
-  /** Soft shadow on dark surfaces for contrast — never a white plate. */
+  /** Soft shadow on dark surfaces for contrast - never a white plate. */
   onDark?: boolean;
   className?: string;
   variant?: "default" | "compact" | "footer";

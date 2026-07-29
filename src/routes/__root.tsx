@@ -74,11 +74,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "RevEngine-IQ — Revenue Intelligence & Pipeline Execution" },
+      { title: "RevEngine-IQ - Revenue Intelligence & Pipeline Execution" },
       {
         name: "description",
         content:
-          "RevEngine-IQ helps B2B companies recover revenue already sitting inside their CRM while building new outbound pipeline — CRM audits, pipeline reactivation, appointment setting, and revenue intelligence.",
+          "RevEngine-IQ helps B2B companies recover revenue already sitting inside their CRM while building new outbound pipeline - CRM audits, pipeline reactivation, appointment setting, and revenue intelligence.",
       },
       {
         name: "keywords",
@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "RevEngine-IQ" },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#10143A" },
-      { property: "og:title", content: "RevEngine-IQ — Revenue Intelligence & Pipeline Execution" },
+      { property: "og:title", content: "RevEngine-IQ - Revenue Intelligence & Pipeline Execution" },
       {
         property: "og:description",
         content:
@@ -99,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:url", content: "https://revengine-iq.com/" },
       { property: "og:image", content: "https://revengine-iq.com/logo.png" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "RevEngine-IQ — Revenue Intelligence & Pipeline Execution" },
+      { name: "twitter:title", content: "RevEngine-IQ - Revenue Intelligence & Pipeline Execution" },
       {
         name: "twitter:description",
         content:
@@ -135,7 +135,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               url: "https://revengine-iq.com/",
               logo: "https://revengine-iq.com/logo.png",
               description:
-                "B2B revenue intelligence and execution partner — CRM recovery, pipeline acceleration, lead generation, and appointment setting.",
+                "B2B revenue intelligence and execution partner - CRM recovery, pipeline acceleration, lead generation, and appointment setting.",
               sameAs: ["https://www.linkedin.com/company/rev-engine-iq/"],
               address: {
                 "@type": "PostalAddress",

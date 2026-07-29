@@ -1,6 +1,16 @@
-import { ArrowRight, Target, Shield, TrendingUp, Users, Zap, BarChart3, CheckCircle2, ExternalLink, Sparkles, ClipboardList, RefreshCw, Route } from "lucide-react";
+import { ArrowRight, Target, Shield, TrendingUp, Users, Zap, BarChart3, CheckCircle2, ExternalLink, Sparkles, Route } from "lucide-react";
 import kristiePhoto from "@/assets/kristie-morgan.jpg";
-import { ABOUT_CONTENT, FOUNDER, INDUSTRIES_CONTENT, SITE, SPECIALIZATIONS, TEAM } from "@/data/site-content";
+import influentialWomenBadge from "@/assets/influential-women-badge.png";
+import influentialWomenArticle from "@/assets/influential-women-article.png";
+import {
+  ABOUT_CONTENT,
+  FOUNDER,
+  FOUNDER_RECOGNITION,
+  INDUSTRIES_CONTENT,
+  SITE,
+  SPECIALIZATIONS,
+  TEAM,
+} from "@/data/site-content";
 import { MAJOR_SERVICES } from "@/data/major-services";
 import { EyebrowLabel, MagneticButton, SectionReveal, StatCounter } from "./primitives";
 
@@ -193,7 +203,7 @@ export function HomeRevenueTeaser() {
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-brand-ink/70">
                 Identify dormant opportunities, stalled deals, follow-up gaps, and expansion
-                potential — then recover and accelerate that revenue with a practical plan.
+                potential - then recover and accelerate that revenue with a practical plan.
               </p>
             </SectionReveal>
             <SectionReveal delay={0.1} className="flex flex-col sm:flex-row lg:flex-col gap-3">
@@ -233,7 +243,7 @@ const ENGAGEMENT_POINTS = [
   "No guaranteed revenue or closed-deal promises",
 ] as const;
 
-const MAJOR_SERVICE_ICONS = [ClipboardList, RefreshCw, Route, TrendingUp];
+const MAJOR_SERVICE_ICONS = [Target, Zap, TrendingUp, Route];
 
 export function HomeStatsBanner() {
   return (
@@ -264,11 +274,12 @@ export function HomeCoreServicesGrid() {
         <SectionReveal className="max-w-2xl mx-auto text-center mb-10">
           <EyebrowLabel>What we deliver</EyebrowLabel>
           <h2 className="mt-5 font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold text-brand-navy text-balance">
-            Revenue recovery and pipeline improvement under one roof.
+            Create, activate, accelerate, and execute revenue pipeline.
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-brand-ink/70">
-            Four core service lines — each with clear packages — from CRM audits to hands-on
-            recovery, process consulting, and acceleration of 60–180 day inactive deals.
+            Four core services - Pipeline Creation, Pipeline Activation, Pipeline Acceleration, and
+            Pipeline Execution - that help organizations generate qualified opportunities, accelerate
+            sales cycles, and drive predictable revenue growth.
           </p>
         </SectionReveal>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
@@ -321,7 +332,7 @@ export function HomeEngagementSection() {
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-brand-ink/70">
             Most providers start with more outreach. We begin by examining where revenue is being
-            lost, delayed, overlooked, or inaccurately forecasted — then execute only where it
+            lost, delayed, overlooked, or inaccurately forecasted - then execute only where it
             creates the most value.
           </p>
           <ul className="mt-6 space-y-3">
@@ -451,37 +462,146 @@ export function HomeTeamSection() {
 }
 
 export function HomeFeaturedArticle() {
+  const { eyebrow, heading, description, founder, influentialWomen, businessNow } =
+    FOUNDER_RECOGNITION;
+  const influentialWomenUrl = SITE.influentialWomenArticleUrl.trim();
+  const hasInfluentialWomenUrl = influentialWomenUrl.length > 0;
+
   return (
-    <section className="relative bg-white py-[clamp(3rem,7vw,5.5rem)]">
+    <section
+      id="founder-recognition"
+      className="relative bg-white py-[clamp(2.5rem,6vw,5.5rem)]"
+      aria-labelledby="founder-recognition-heading"
+    >
       <div className="container-x">
-        <SectionReveal>
-          <div className="relative overflow-hidden rounded-3xl border border-brand-navy/10 bg-gradient-to-br from-brand-navy via-[#151a4a] to-[#0d1030] p-8 sm:p-12">
-            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(40rem_20rem_at_100%_0%,rgba(244,122,32,0.4)_0%,transparent_60%)]" />
-            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-8">
-                <EyebrowLabel>Featured in Business Now</EyebrowLabel>
-                <h2 className="mt-5 font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-[1.12] text-white text-balance">
-                  Building predictable revenue through trust and leadership.
-                </h2>
-                <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70">
-                  Kristie Morgan shares how RevEngine-IQ helps B2B teams create intentional
-                  conversations that convert — combining decades of sales leadership with modern
-                  revenue intelligence.
+        <SectionReveal className="mx-auto max-w-3xl text-center px-1">
+          <EyebrowLabel>{eyebrow}</EyebrowLabel>
+          <h2
+            id="founder-recognition-heading"
+            className="mt-4 sm:mt-5 font-display text-[clamp(1.35rem,4vw,2.25rem)] font-semibold leading-[1.12] text-brand-navy text-balance"
+          >
+            {heading}
+          </h2>
+          <p className="mt-3 sm:mt-4 text-[14px] sm:text-[15px] leading-relaxed text-brand-ink/70">
+            {description}
+          </p>
+          <p className="mt-2 sm:mt-3 text-[12px] sm:text-[13px] font-medium text-brand-ink/55">
+            {founder.name} · {founder.title} · {founder.company}
+          </p>
+        </SectionReveal>
+
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2 lg:items-stretch">
+          {/* Influential Women */}
+          <SectionReveal>
+            <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-brand-navy/10 bg-brand-ivory/50 shadow-[0_24px_60px_-40px_rgba(16,20,58,0.25)]">
+              <div className="relative bg-white px-4 pt-5 sm:px-6 sm:pt-6 md:px-8 md:pt-8">
+                <div className="flex flex-col gap-4 min-[480px]:flex-row min-[480px]:items-start min-[480px]:justify-between">
+                  <div className="min-w-0 flex-1 order-2 min-[480px]:order-1">
+                    <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-brand-orange">
+                      Featured in {influentialWomen.publication}
+                    </p>
+                    <h3 className="mt-2 sm:mt-3 font-display text-[clamp(1.05rem,3.2vw,1.35rem)] font-semibold leading-snug text-brand-navy text-balance">
+                      {influentialWomen.articleTitle}
+                    </h3>
+                  </div>
+                  <img
+                    src={influentialWomenBadge}
+                    alt={influentialWomen.badgeAlt}
+                    width={88}
+                    height={88}
+                    className="order-1 mx-auto h-16 w-16 shrink-0 object-contain min-[480px]:order-2 min-[480px]:mx-0 min-[480px]:h-[4.5rem] min-[480px]:w-[4.5rem] sm:h-24 sm:w-24"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <p className="mt-3 sm:mt-4 text-[13px] sm:text-[14px] leading-relaxed text-brand-ink/70">
+                  {influentialWomen.summary}
                 </p>
               </div>
-              <div className="lg:col-span-4 flex lg:justify-end">
-                <a
-                  href={SITE.featuredArticle}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-orange px-6 py-3.5 text-[14px] font-semibold text-white transition-all hover:bg-brand-orange-2 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-10px_rgba(244,122,32,0.7)]"
-                >
-                  Read the feature <ExternalLink className="h-4 w-4" />
-                </a>
+
+              <div className="mt-4 sm:mt-5 bg-white px-4 sm:px-6 md:px-8">
+                <img
+                  src={influentialWomenArticle}
+                  alt={influentialWomen.articleImageAlt}
+                  width={1200}
+                  height={1500}
+                  className="mx-auto h-auto w-full max-w-full rounded-xl sm:rounded-2xl object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-            </div>
-          </div>
-        </SectionReveal>
+
+              <div className="mt-auto flex flex-col gap-3 p-4 sm:p-6 md:p-8">
+                {hasInfluentialWomenUrl ? (
+                  <a
+                    href={influentialWomenUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-orange px-5 py-3 sm:px-6 sm:py-3.5 text-[13px] sm:text-[14px] font-semibold text-white transition-all hover:bg-brand-orange-2 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-10px_rgba(244,122,32,0.7)]"
+                  >
+                    {influentialWomen.ctaLabel}{" "}
+                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <p
+                    className="rounded-xl sm:rounded-2xl border border-dashed border-brand-navy/20 bg-white px-3 py-3 sm:px-4 text-center text-[12px] sm:text-[13px] leading-relaxed text-brand-ink/60 break-words"
+                    data-config-field="SITE.influentialWomenArticleUrl"
+                  >
+                    <span className="font-semibold text-brand-navy">
+                      {influentialWomen.ctaLabel}
+                    </span>
+                    <span className="mt-1 block">
+                      Article URL pending - set{" "}
+                      <code className="rounded bg-brand-navy/5 px-1 py-0.5 text-[11px] sm:text-[12px] break-all">
+                        SITE.influentialWomenArticleUrl
+                      </code>{" "}
+                      in{" "}
+                      <code className="rounded bg-brand-navy/5 px-1 py-0.5 text-[11px] sm:text-[12px]">
+                        site-content.ts
+                      </code>
+                      .
+                    </span>
+                  </p>
+                )}
+              </div>
+            </article>
+          </SectionReveal>
+
+          {/* Business Now */}
+          <SectionReveal delay={0.08}>
+            <article className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-brand-navy/10 bg-gradient-to-br from-brand-navy via-[#151a4a] to-[#0d1030] p-5 sm:p-6 md:p-8 shadow-[0_24px_60px_-40px_rgba(16,20,58,0.45)]">
+              <div
+                className="absolute inset-0 opacity-30 bg-[radial-gradient(40rem_20rem_at_100%_0%,rgba(244,122,32,0.4)_0%,transparent_60%)]"
+                aria-hidden="true"
+              />
+              <div className="relative flex h-full flex-col">
+                <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-brand-orange">
+                  Featured in {businessNow.publication}
+                </p>
+                <h3 className="mt-3 sm:mt-4 font-display text-[clamp(1.15rem,3.5vw,1.65rem)] font-semibold leading-[1.15] text-white text-balance">
+                  {businessNow.articleTitle}
+                </h3>
+                <p className="mt-3 sm:mt-4 text-[13.5px] sm:text-[14.5px] leading-relaxed text-white/70">
+                  {businessNow.summary}
+                </p>
+                <p className="mt-3 sm:mt-4 text-[12px] sm:text-[13px] font-medium text-white/50">
+                  {founder.name} · {founder.title} · {founder.company}
+                </p>
+                <div className="mt-6 sm:mt-auto sm:pt-8">
+                  <a
+                    href={SITE.featuredArticle}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-brand-orange px-5 py-3 sm:px-6 sm:py-3.5 text-[13px] sm:text-[14px] font-semibold text-white transition-all hover:bg-brand-orange-2 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-10px_rgba(244,122,32,0.7)]"
+                  >
+                    {businessNow.ctaLabel}{" "}
+                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          </SectionReveal>
+        </div>
       </div>
     </section>
   );

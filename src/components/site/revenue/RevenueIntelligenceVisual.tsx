@@ -68,7 +68,7 @@ export function RevenueIntelligenceVisual() {
               <div className="mt-1 font-display text-[clamp(1.375rem,4vw,1.75rem)] font-semibold text-amber-900">
                 17
               </div>
-              <div className="mt-1 text-[10px] text-amber-700/80">60–180 days inactive</div>
+              <div className="mt-1 text-[10px] text-amber-700/80">60-180 days inactive</div>
             </div>
           </div>
 

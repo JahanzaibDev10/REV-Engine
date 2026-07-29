@@ -22,6 +22,9 @@ import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as ServicesSalesProcessConsultingRouteImport } from './routes/services/sales-process-consulting'
 import { Route as ServicesRevenueRecoveryRouteImport } from './routes/services/revenue-recovery'
 import { Route as ServicesRevenueCrmAuditsRouteImport } from './routes/services/revenue-crm-audits'
+import { Route as ServicesPipelineExecutionRouteImport } from './routes/services/pipeline-execution'
+import { Route as ServicesPipelineCreationRouteImport } from './routes/services/pipeline-creation'
+import { Route as ServicesPipelineActivationRouteImport } from './routes/services/pipeline-activation'
 import { Route as ServicesPipelineAccelerationRouteImport } from './routes/services/pipeline-acceleration'
 
 const TermsRoute = TermsRouteImport.update({
@@ -91,6 +94,24 @@ const ServicesRevenueCrmAuditsRoute =
     path: '/services/revenue-crm-audits',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesPipelineExecutionRoute =
+  ServicesPipelineExecutionRouteImport.update({
+    id: '/services/pipeline-execution',
+    path: '/services/pipeline-execution',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesPipelineCreationRoute =
+  ServicesPipelineCreationRouteImport.update({
+    id: '/services/pipeline-creation',
+    path: '/services/pipeline-creation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesPipelineActivationRoute =
+  ServicesPipelineActivationRouteImport.update({
+    id: '/services/pipeline-activation',
+    path: '/services/pipeline-activation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesPipelineAccelerationRoute =
   ServicesPipelineAccelerationRouteImport.update({
     id: '/services/pipeline-acceleration',
@@ -109,6 +130,9 @@ export interface FileRoutesByFullPath {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/services/pipeline-acceleration': typeof ServicesPipelineAccelerationRoute
+  '/services/pipeline-activation': typeof ServicesPipelineActivationRoute
+  '/services/pipeline-creation': typeof ServicesPipelineCreationRoute
+  '/services/pipeline-execution': typeof ServicesPipelineExecutionRoute
   '/services/revenue-crm-audits': typeof ServicesRevenueCrmAuditsRoute
   '/services/revenue-recovery': typeof ServicesRevenueRecoveryRoute
   '/services/sales-process-consulting': typeof ServicesSalesProcessConsultingRoute
@@ -125,6 +149,9 @@ export interface FileRoutesByTo {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/services/pipeline-acceleration': typeof ServicesPipelineAccelerationRoute
+  '/services/pipeline-activation': typeof ServicesPipelineActivationRoute
+  '/services/pipeline-creation': typeof ServicesPipelineCreationRoute
+  '/services/pipeline-execution': typeof ServicesPipelineExecutionRoute
   '/services/revenue-crm-audits': typeof ServicesRevenueCrmAuditsRoute
   '/services/revenue-recovery': typeof ServicesRevenueRecoveryRoute
   '/services/sales-process-consulting': typeof ServicesSalesProcessConsultingRoute
@@ -142,6 +169,9 @@ export interface FileRoutesById {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/services/pipeline-acceleration': typeof ServicesPipelineAccelerationRoute
+  '/services/pipeline-activation': typeof ServicesPipelineActivationRoute
+  '/services/pipeline-creation': typeof ServicesPipelineCreationRoute
+  '/services/pipeline-execution': typeof ServicesPipelineExecutionRoute
   '/services/revenue-crm-audits': typeof ServicesRevenueCrmAuditsRoute
   '/services/revenue-recovery': typeof ServicesRevenueRecoveryRoute
   '/services/sales-process-consulting': typeof ServicesSalesProcessConsultingRoute
@@ -160,6 +190,9 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/services/pipeline-acceleration'
+    | '/services/pipeline-activation'
+    | '/services/pipeline-creation'
+    | '/services/pipeline-execution'
     | '/services/revenue-crm-audits'
     | '/services/revenue-recovery'
     | '/services/sales-process-consulting'
@@ -176,6 +209,9 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/services/pipeline-acceleration'
+    | '/services/pipeline-activation'
+    | '/services/pipeline-creation'
+    | '/services/pipeline-execution'
     | '/services/revenue-crm-audits'
     | '/services/revenue-recovery'
     | '/services/sales-process-consulting'
@@ -192,6 +228,9 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/services/pipeline-acceleration'
+    | '/services/pipeline-activation'
+    | '/services/pipeline-creation'
+    | '/services/pipeline-execution'
     | '/services/revenue-crm-audits'
     | '/services/revenue-recovery'
     | '/services/sales-process-consulting'
@@ -209,6 +248,9 @@ export interface RootRouteChildren {
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   ServicesPipelineAccelerationRoute: typeof ServicesPipelineAccelerationRoute
+  ServicesPipelineActivationRoute: typeof ServicesPipelineActivationRoute
+  ServicesPipelineCreationRoute: typeof ServicesPipelineCreationRoute
+  ServicesPipelineExecutionRoute: typeof ServicesPipelineExecutionRoute
   ServicesRevenueCrmAuditsRoute: typeof ServicesRevenueCrmAuditsRoute
   ServicesRevenueRecoveryRoute: typeof ServicesRevenueRecoveryRoute
   ServicesSalesProcessConsultingRoute: typeof ServicesSalesProcessConsultingRoute
@@ -308,6 +350,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRevenueCrmAuditsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/pipeline-execution': {
+      id: '/services/pipeline-execution'
+      path: '/services/pipeline-execution'
+      fullPath: '/services/pipeline-execution'
+      preLoaderRoute: typeof ServicesPipelineExecutionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/pipeline-creation': {
+      id: '/services/pipeline-creation'
+      path: '/services/pipeline-creation'
+      fullPath: '/services/pipeline-creation'
+      preLoaderRoute: typeof ServicesPipelineCreationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/pipeline-activation': {
+      id: '/services/pipeline-activation'
+      path: '/services/pipeline-activation'
+      fullPath: '/services/pipeline-activation'
+      preLoaderRoute: typeof ServicesPipelineActivationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/pipeline-acceleration': {
       id: '/services/pipeline-acceleration'
       path: '/services/pipeline-acceleration'
@@ -329,6 +392,9 @@ const rootRouteChildren: RootRouteChildren = {
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   ServicesPipelineAccelerationRoute: ServicesPipelineAccelerationRoute,
+  ServicesPipelineActivationRoute: ServicesPipelineActivationRoute,
+  ServicesPipelineCreationRoute: ServicesPipelineCreationRoute,
+  ServicesPipelineExecutionRoute: ServicesPipelineExecutionRoute,
   ServicesRevenueCrmAuditsRoute: ServicesRevenueCrmAuditsRoute,
   ServicesRevenueRecoveryRoute: ServicesRevenueRecoveryRoute,
   ServicesSalesProcessConsultingRoute: ServicesSalesProcessConsultingRoute,

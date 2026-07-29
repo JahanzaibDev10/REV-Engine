@@ -9,7 +9,7 @@ export const Route = createFileRoute("/services/pipeline-acceleration")({
   component: PipelineAccelerationPage,
   head: () => ({
     meta: [
-      { title: `${SERVICE.title} — RevEngine-IQ` },
+      { title: `${SERVICE.title} - RevEngine-IQ` },
       { name: "description", content: SERVICE.summary },
     ],
   }),

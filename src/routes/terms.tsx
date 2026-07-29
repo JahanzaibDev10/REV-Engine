@@ -6,7 +6,7 @@ import { SectionReveal } from "@/components/site/primitives";
 export const Route = createFileRoute("/terms")({
   component: TermsPage,
   head: () => ({
-    meta: [{ title: "Terms and Conditions — RevEngine-IQ" }],
+    meta: [{ title: "Terms and Conditions - RevEngine-IQ" }],
   }),
 });
 

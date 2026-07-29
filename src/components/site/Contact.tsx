@@ -16,15 +16,12 @@ const INDUSTRY_OPTIONS = [
 const INTEREST_OPTIONS = [
   "Book an Assessment",
   "Request a Revenue Audit",
-  "Revenue & CRM Audits",
-  "Revenue Recovery Services",
-  "Sales Process Consulting",
+  "Pipeline Creation",
+  "Pipeline Activation",
   "Pipeline Acceleration",
+  "Pipeline Execution",
   "Hidden Pipeline Assessment",
   "Managed Revenue Recovery",
-  "B2B Lead Generation",
-  "Appointment Setting",
-  "SDR-as-a-Service",
   "Pilot Engagement",
 ];
 
@@ -222,7 +219,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
                     <CheckCircle2 className="h-10 w-10 text-brand-orange" strokeWidth={2} />
                   </motion.div>
                   <h3 className="mt-8 font-display text-3xl font-semibold text-white text-balance max-w-md">
-                    Thank you — we've received your request.
+                    Thank you - we've received your request.
                   </h3>
                   <p className="mt-4 text-[15px] text-white/70 max-w-md">
                     Kristie will personally follow up within{" "}
