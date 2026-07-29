@@ -14,17 +14,17 @@ const INDUSTRY_OPTIONS = [
   "Other",
 ];
 const INTEREST_OPTIONS = [
-  "Revenue Assessment",
-  "Hidden Pipeline Assessment",
-  "CRM Revenue Optimization Audit",
-  "Managed Revenue Recovery",
-  "Pipeline Reactivation",
+  "Book an Assessment",
+  "Request a Revenue Audit",
+  "Revenue & CRM Audits",
+  "Revenue Recovery Services",
+  "Sales Process Consulting",
   "Pipeline Acceleration",
+  "Hidden Pipeline Assessment",
+  "Managed Revenue Recovery",
   "B2B Lead Generation",
   "Appointment Setting",
   "SDR-as-a-Service",
-  "Strategic Revenue Audit",
-  "Revenue Recovery Blueprint",
   "Pilot Engagement",
 ];
 

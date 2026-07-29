@@ -1,6 +1,7 @@
-import { ArrowRight, Target, Shield, TrendingUp, Users, Zap, BarChart3, CheckCircle2, ExternalLink, Sparkles, CalendarCheck, Search, Compass } from "lucide-react";
+import { ArrowRight, Target, Shield, TrendingUp, Users, Zap, BarChart3, CheckCircle2, ExternalLink, Sparkles, ClipboardList, RefreshCw, Route } from "lucide-react";
 import kristiePhoto from "@/assets/kristie-morgan.jpg";
-import { ABOUT_CONTENT, CORE_SERVICES, FOUNDER, INDUSTRIES_CONTENT, SITE, SPECIALIZATIONS, TEAM } from "@/data/site-content";
+import { ABOUT_CONTENT, FOUNDER, INDUSTRIES_CONTENT, SITE, SPECIALIZATIONS, TEAM } from "@/data/site-content";
+import { MAJOR_SERVICES } from "@/data/major-services";
 import { EyebrowLabel, MagneticButton, SectionReveal, StatCounter } from "./primitives";
 
 const WHY_ICONS = [Target, Shield, TrendingUp, Users, Zap, BarChart3];
@@ -197,18 +198,25 @@ export function HomeRevenueTeaser() {
             </SectionReveal>
             <SectionReveal delay={0.1} className="flex flex-col sm:flex-row lg:flex-col gap-3">
               <MagneticButton
-                href="#revenue-portfolio"
+                href="/#contact"
                 variant="primary"
                 className="w-full sm:w-auto lg:w-full justify-center"
               >
-                Explore Our Services <ArrowRight className="h-4 w-4" />
+                Book an Assessment <ArrowRight className="h-4 w-4" />
               </MagneticButton>
               <MagneticButton
-                href="#contact"
+                href="/#contact"
                 variant="outlineDark"
                 className="w-full sm:w-auto lg:w-full justify-center"
               >
-                Request a Revenue Assessment
+                Request a Revenue Audit
+              </MagneticButton>
+              <MagneticButton
+                href="/services"
+                variant="ghost"
+                className="w-full sm:w-auto lg:w-full justify-center"
+              >
+                Explore Our Services
               </MagneticButton>
             </SectionReveal>
           </div>
@@ -225,7 +233,7 @@ const ENGAGEMENT_POINTS = [
   "No guaranteed revenue or closed-deal promises",
 ] as const;
 
-const CORE_SERVICE_ICONS = [Target, CalendarCheck, Zap, Search, Compass, TrendingUp];
+const MAJOR_SERVICE_ICONS = [ClipboardList, RefreshCw, Route, TrendingUp];
 
 export function HomeStatsBanner() {
   return (
@@ -251,29 +259,52 @@ export function HomeStatsBanner() {
 
 export function HomeCoreServicesGrid() {
   return (
-    <section className="relative bg-white py-[clamp(3rem,7vw,5.5rem)]">
+    <section id="services" className="relative bg-white py-[clamp(3rem,7vw,5.5rem)]">
       <div className="container-x">
         <SectionReveal className="max-w-2xl mx-auto text-center mb-10">
           <EyebrowLabel>What we deliver</EyebrowLabel>
           <h2 className="mt-5 font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold text-brand-navy text-balance">
-            End-to-end revenue execution under one roof.
+            Revenue recovery and pipeline improvement under one roof.
           </h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-brand-ink/70">
+            Four core service lines — each with clear packages — from CRM audits to hands-on
+            recovery, process consulting, and acceleration of 60–180 day inactive deals.
+          </p>
         </SectionReveal>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {CORE_SERVICES.map((service, i) => {
-            const Icon = CORE_SERVICE_ICONS[i] ?? Sparkles;
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
+          {MAJOR_SERVICES.map((service, i) => {
+            const Icon = MAJOR_SERVICE_ICONS[i] ?? Sparkles;
             return (
-              <SectionReveal key={service} delay={i * 0.06}>
-                <div className="group h-full rounded-2xl border border-brand-navy/10 bg-brand-ivory/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/30 hover:shadow-[0_24px_60px_-30px_rgba(16,20,58,0.35)]">
+              <SectionReveal key={service.slug} delay={i * 0.06}>
+                <a
+                  href={service.href}
+                  className="group flex h-full flex-col rounded-2xl border border-brand-navy/10 bg-brand-ivory/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/30 hover:shadow-[0_24px_60px_-30px_rgba(16,20,58,0.35)]"
+                >
                   <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-navy text-brand-orange transition-colors group-hover:bg-brand-orange group-hover:text-white">
                     <Icon className="h-5 w-5" strokeWidth={2} />
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-brand-navy">{service}</h3>
-                </div>
+                  <h3 className="font-display text-lg font-semibold text-brand-navy">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-brand-ink/65">
+                    {service.summary}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-orange">
+                    View packages <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </a>
               </SectionReveal>
             );
           })}
         </div>
+        <SectionReveal className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <MagneticButton href="/#contact" variant="primary">
+            Book an Assessment <ArrowRight className="h-4 w-4" />
+          </MagneticButton>
+          <MagneticButton href="/services" variant="outlineDark">
+            Browse all services
+          </MagneticButton>
+        </SectionReveal>
       </div>
     </section>
   );
@@ -306,10 +337,10 @@ export function HomeEngagementSection() {
             ))}
           </ul>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <MagneticButton href="#contact" variant="primary">
-              Request a Revenue Assessment <ArrowRight className="h-4 w-4" />
+            <MagneticButton href="/#contact" variant="primary">
+              Book an Assessment <ArrowRight className="h-4 w-4" />
             </MagneticButton>
-            <MagneticButton href="#revenue-portfolio" variant="outlineDark">
+            <MagneticButton href="/services" variant="outlineDark">
               Explore Our Services
             </MagneticButton>
           </div>

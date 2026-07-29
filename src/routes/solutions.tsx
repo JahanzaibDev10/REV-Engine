@@ -1,6 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { solutionsRedirect } from "@/lib/section-redirect";
+import { useEffect } from "react";
+
+function SolutionsRedirect() {
+  useEffect(() => {
+    window.location.replace("/services");
+  }, []);
+  return null;
+}
 
 export const Route = createFileRoute("/solutions")({
-  component: solutionsRedirect,
+  component: SolutionsRedirect,
 });
