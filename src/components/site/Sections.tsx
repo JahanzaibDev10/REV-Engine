@@ -3,7 +3,6 @@ import { useState } from "react";
 import {
   Target,
   CalendarCheck,
-  BarChart3,
   TrendingUp,
   Search,
   Compass,
@@ -111,12 +110,6 @@ const SERVICES = [
     features: ["Vetted meetings", "Calendar handoff", "No-show recovery"],
   },
   {
-    Icon: BarChart3,
-    title: "Revenue Intelligence",
-    desc: "Pipeline analytics, conversion insight, and forecast confidence so leadership can see revenue coming, not guess.",
-    features: ["Pipeline health", "Deal-stage analytics", "Forecast accuracy"],
-  },
-  {
     Icon: TrendingUp,
     title: "Sales Optimization",
     desc: "Process, playbooks, and coaching that raise conversion at every stage — from first touch to signed contract.",
@@ -139,7 +132,7 @@ export function Services({ compact = false }: { compact?: boolean }) {
           </p>
         </SectionReveal>
 
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {SERVICES.map((s, i) => (
             <SectionReveal key={s.title} delay={i * 0.08}>
               <div className="group relative h-full rounded-2xl border border-brand-navy/10 bg-brand-ivory/60 p-7 transition-all duration-500 hover:-translate-y-1.5 hover:bg-white hover:shadow-[0_30px_80px_-40px_rgba(16,20,58,0.45)] hover:border-brand-orange/30">
@@ -332,12 +325,12 @@ export function Industries({ compact = false }: { compact?: boolean }) {
         </div>
 
         {/* Mobile swipe */}
-        <div className="mt-10 md:hidden overflow-x-auto snap-x snap-mandatory -mx-[5vw] px-[5vw]">
-          <div className="flex gap-4">
+        <div className="mt-10 md:hidden overflow-x-auto snap-x snap-mandatory overscroll-x-contain">
+          <div className="flex gap-4 pb-1">
             {INDUSTRIES.map((it) => (
               <div
                 key={it.title}
-                className="snap-start shrink-0 w-[82%] rounded-2xl bg-brand-ivory p-6 border border-brand-navy/10"
+                className="snap-start shrink-0 w-[min(82%,20rem)] rounded-2xl bg-brand-ivory p-6 border border-brand-navy/10"
               >
                 <div className="mb-6 grid h-12 w-12 place-items-center rounded-xl bg-brand-navy text-brand-orange">
                   <it.Icon className="h-5 w-5" strokeWidth={2} />

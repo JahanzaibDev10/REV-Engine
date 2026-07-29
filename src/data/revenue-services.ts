@@ -44,8 +44,8 @@ export const REVENUE_HERO = {
   heading: "Find the revenue already hiding in your pipeline.",
   description:
     "RevEngine-IQ identifies revenue leakage, reactivates dormant opportunities, accelerates stalled deals, and builds new outbound pipeline through a combination of revenue intelligence and hands-on execution.",
-  primaryCta: { label: "Request a Revenue Assessment", href: "#contact" },
-  secondaryCta: { label: "Explore Our Services", href: "#revenue-portfolio" },
+  primaryCta: { label: "Book an Assessment", href: "#contact" },
+  secondaryCta: { label: "Request a Revenue Audit", href: "#contact" },
 } as const;
 
 export const SERVICE_PAGE_HERO = {
@@ -554,6 +554,6 @@ export const PILOT_PROGRAMME = {
   heading: "Limited pilot engagements now available.",
   description:
     "Selected revenue intelligence and recovery services are open as customized pilot engagements — assessment followed by an implementation roadmap, with optional managed execution.",
-  primaryCta: { label: "Request a Revenue Assessment", href: "#contact" },
-  secondaryCta: { label: "Book a Strategy Call", href: "#contact" },
+  primaryCta: { label: "Book an Assessment", href: "#contact" },
+  secondaryCta: { label: "Request a Revenue Audit", href: "#contact" },
 } as const;

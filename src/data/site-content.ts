@@ -2,7 +2,7 @@
 
 export const SITE = {
   name: "RevEngine-IQ",
-  tagline: "Driving Revenue Intelligence",
+  tagline: "We Build the Road. We Drive the Success.",
   url: "https://revengine-iq.com/",
   phone: "1-(919) 723-4591",
   phoneRaw: "+19197234591",
@@ -19,13 +19,13 @@ export const SITE = {
 export const HOME_HERO = {
   eyebrow: "Welcome to RevEngine-IQ",
   badge: "Revenue intelligence & execution",
-  heading: "Find the Revenue Already Hiding in Your Pipeline",
+  heading: "We Build the Road. We Drive the Success.",
   description:
-    "RevEngine-IQ identifies revenue leakage, reactivates dormant opportunities, accelerates stalled deals, and builds new outbound pipeline through a combination of revenue intelligence and hands-on execution.",
+    "Your full‑stack Sales Engine for leads, appointments, and SDR execution.",
   supportLine:
     "From CRM audits to fully managed pipeline recovery and outbound lead generation.",
-  primaryCta: { label: "Request a Revenue Assessment", href: "#contact" },
-  secondaryCta: { label: "Explore Our Services", href: "#revenue-portfolio" },
+  primaryCta: { label: "Book an Assessment", href: "#contact" },
+  secondaryCta: { label: "Explore Our Services", href: "/services" },
   stats: [
     { k: "Lillington, NC", v: "Serving nationwide" },
     { k: "35+ years", v: "Human-driven conversations" },
@@ -169,8 +169,8 @@ export const INDUSTRIES_CONTENT = {
 
 export const CONTACT_CONTENT = {
   eyebrow: "Contact us",
-  heading: "Request a Revenue Assessment.",
+  heading: "Book an Assessment or Request a Revenue Audit.",
   description:
-    "Share a few details about your CRM, pipeline, or outbound goals. Kristie will personally follow up within one business day — call during normal business hours if you prefer.",
-  cta: "Book a Strategy Call",
+    "Share a few details about your CRM, pipeline, or recovery goals. Kristie will personally follow up within one business day — call during normal business hours if you prefer.",
+  cta: "Book an Assessment",
 } as const;

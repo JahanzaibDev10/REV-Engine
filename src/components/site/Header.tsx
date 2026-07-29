@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { SERVICE_NAV } from "@/data/revenue-services";
+import { MAJOR_SERVICE_NAV } from "@/data/major-services";
 import { BrandLogo } from "./BrandLogo";
 import { MagneticButton } from "./primitives";
 
@@ -44,6 +44,30 @@ function NavAnchor({
       onClick={(e) => {
         e.preventDefault();
         scrollToSection(href);
+        onNavigate?.();
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
+function ServicePathLink({
+  to,
+  children,
+  className,
+  onNavigate,
+}: {
+  to: string;
+  children: React.ReactNode;
+  className?: string;
+  onNavigate?: () => void;
+}) {
+  return (
+    <a
+      href={to}
+      className={className}
+      onClick={() => {
         onNavigate?.();
       }}
     >
@@ -127,21 +151,21 @@ export function Header() {
             {servicesOpen && (
               <div className="absolute left-0 top-full z-50 pt-3">
                 <div className="min-w-[17rem] rounded-2xl border border-brand-navy/10 bg-white p-2 shadow-[0_24px_60px_-28px_rgba(16,20,58,0.45)]">
-                  <NavAnchor
-                    href="#revenue-portfolio"
+                  <ServicePathLink
+                    to="/services"
                     className="block rounded-xl px-3 py-2.5 text-[13px] font-semibold text-brand-navy hover:bg-brand-ivory"
                   >
                     All Services
-                  </NavAnchor>
+                  </ServicePathLink>
                   <div className="my-1 h-px bg-brand-navy/10" />
-                  {SERVICE_NAV.map((item) => (
-                    <NavAnchor
+                  {MAJOR_SERVICE_NAV.map((item) => (
+                    <ServicePathLink
                       key={item.href}
-                      href={item.href}
+                      to={item.href}
                       className="block rounded-xl px-3 py-2 text-[12.5px] text-brand-ink/75 hover:bg-brand-ivory hover:text-brand-navy"
                     >
                       {item.label}
-                    </NavAnchor>
+                    </ServicePathLink>
                   ))}
                 </div>
               </div>
@@ -160,9 +184,9 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:block shrink-0">
-          <MagneticButton href="#contact" variant="primary" className="!px-5 !py-3 text-[13px] xl:!px-7">
-            <span className="xl:hidden">Get Assessment</span>
-            <span className="hidden xl:inline">Request a Revenue Assessment</span>
+          <MagneticButton href="/#contact" variant="primary" className="!px-5 !py-3 text-[13px] xl:!px-7">
+            <span className="xl:hidden">Book Assessment</span>
+            <span className="hidden xl:inline">Book an Assessment</span>
           </MagneticButton>
         </div>
 
@@ -202,22 +226,22 @@ export function Header() {
             </button>
             {mobileServicesOpen && (
               <div className="mb-1 ml-2 space-y-1 border-l border-brand-navy/10 pl-3">
-                <NavAnchor
-                  href="#revenue-portfolio"
+                <ServicePathLink
+                  to="/services"
                   className="block rounded-md px-3 py-2 text-sm font-medium text-brand-navy hover:bg-brand-ivory"
                   onNavigate={() => setOpen(false)}
                 >
                   All Services
-                </NavAnchor>
-                {SERVICE_NAV.map((item) => (
-                  <NavAnchor
+                </ServicePathLink>
+                {MAJOR_SERVICE_NAV.map((item) => (
+                  <ServicePathLink
                     key={item.href}
-                    href={item.href}
+                    to={item.href}
                     className="block rounded-md px-3 py-2 text-[13px] text-brand-ink/75 hover:bg-brand-ivory"
                     onNavigate={() => setOpen(false)}
                   >
                     {item.label}
-                  </NavAnchor>
+                  </ServicePathLink>
                 ))}
               </div>
             )}
@@ -242,8 +266,8 @@ export function Header() {
             ))}
 
             <div className="mt-3 px-3">
-              <MagneticButton href="#contact" variant="primary" className="w-full">
-                Request a Revenue Assessment
+              <MagneticButton href="/#contact" variant="primary" className="w-full">
+                Book an Assessment
               </MagneticButton>
             </div>
           </div>

@@ -48,7 +48,7 @@ export function ValueProposition() {
         </div>
 
         <SectionReveal className="mt-10">
-          <MagneticButton href="/solutions#revenue-portfolio" variant="primary">
+          <MagneticButton href="/services" variant="primary">
             Explore Our Services <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </MagneticButton>
         </SectionReveal>

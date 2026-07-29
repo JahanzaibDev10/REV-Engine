@@ -7,7 +7,7 @@ const NAV = [
   { label: "Home", href: "#" },
   { label: "About Us", href: "#about" },
   { label: "Our Team", href: "#team" },
-  { label: "Services", href: "#revenue-portfolio" },
+  { label: "Services", href: "/services" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "Industries", href: "#industries" },
   { label: "Contact", href: "#contact" },
@@ -19,9 +19,12 @@ const LEGAL = [
 ];
 
 function FooterAnchor({ href, children }: { href: string; children: React.ReactNode }) {
+  const isPath = href.startsWith("/");
+  const resolvedHref = isPath ? href : `/${href}`;
+
   return (
     <a
-      href={`/${href}`}
+      href={resolvedHref}
       className="text-[14px] text-white/70 hover:text-brand-orange transition-colors duration-300"
       onClick={(e) => {
         if (href.startsWith("#")) {
@@ -55,9 +58,8 @@ export function Footer() {
             <BrandLogo onDark variant="footer" />
           </Link>
           <p className="mt-6 text-[14px] leading-relaxed text-white/55 max-w-sm">
-            Revenue intelligence and execution — recovering pipeline already in your CRM while
-            building new outbound opportunity through assessments, managed recovery, and white-glove
-            lead generation.
+            Revenue recovery and pipeline improvement — CRM audits, hands-on recovery, sales process
+            consulting, and acceleration for deals that have gone quiet.
           </p>
           <a
             href={SITE.linkedinCompany}
