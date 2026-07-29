@@ -40,12 +40,12 @@ export const Route = createFileRoute("/")({
     meta: [
       {
         title:
-          "RevEngine-IQ — Revenue Intelligence, CRM Recovery & B2B Pipeline Execution",
+          "RevEngine-IQ - Revenue Intelligence, CRM Recovery & B2B Pipeline Execution",
       },
       {
         name: "description",
         content:
-          "RevEngine-IQ helps B2B companies recover revenue already sitting inside their CRM while building new outbound pipeline — CRM audits, pipeline reactivation, appointment setting, and revenue intelligence.",
+          "RevEngine-IQ helps B2B companies recover revenue already sitting inside their CRM while building new outbound pipeline - CRM audits, pipeline reactivation, appointment setting, and revenue intelligence.",
       },
     ],
   }),

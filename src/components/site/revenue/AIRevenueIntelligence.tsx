@@ -48,7 +48,7 @@ export function AIRevenueIntelligence() {
                 <Brain className="h-5 w-5" strokeWidth={2} />
               </div>
               <p className="text-[13.5px] leading-relaxed text-white/75">
-                Revenue intelligence before revenue execution — diagnosis first, then practical
+                Revenue intelligence before revenue execution - diagnosis first, then practical
                 recovery and outbound plans.
               </p>
             </div>

@@ -26,14 +26,14 @@ const SERVICE_ICONS: Record<string, LucideIcon> = {
   "revenue-recovery-program": RefreshCw,
   "pipeline-reactivation": Zap,
   "pipeline-acceleration": TrendingUp,
-  "b2b-lead-generation": Target,
-  "appointment-setting": CalendarCheck,
-  "sdr-as-a-service": Users,
-  "outbound-pipeline": Layers,
+  "pipeline-acceleration-core": TrendingUp,
+  "pipeline-creation": Target,
+  "pipeline-activation": CalendarCheck,
+  "pipeline-execution": Users,
   "revenue-execution-assessment": ClipboardCheck,
   "sales-process-audit": GitBranch,
   "forecast-accuracy-review": LineChart,
-  "account-expansion-audit": TrendingUp,
+  "account-expansion-audit": Layers,
 };
 
 type ServiceCardProps = {

@@ -6,7 +6,7 @@ import { SectionReveal } from "@/components/site/primitives";
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
   head: () => ({
-    meta: [{ title: "Privacy Policy — RevEngine-IQ" }],
+    meta: [{ title: "Privacy Policy - RevEngine-IQ" }],
   }),
 });
 

@@ -1,4 +1,4 @@
-/** Editable service portfolio content — update copy here without touching components. */
+/** Editable service portfolio content - update copy here without touching components. */
 
 export type ServiceCta = {
   label: string;
@@ -43,57 +43,55 @@ export const REVENUE_HERO = {
   eyebrow: "Revenue Intelligence & Execution",
   heading: "Find the revenue already hiding in your pipeline.",
   description:
-    "RevEngine-IQ identifies revenue leakage, reactivates dormant opportunities, accelerates stalled deals, and builds new outbound pipeline through a combination of revenue intelligence and hands-on execution.",
+    "RevEngine-IQ provides Pipeline Creation, Pipeline Activation, Pipeline Acceleration, and Pipeline Execution services that help organizations generate qualified opportunities, accelerate sales cycles, and drive predictable revenue growth.",
   primaryCta: { label: "Book an Assessment", href: "#contact" },
   secondaryCta: { label: "Request a Revenue Audit", href: "#contact" },
 } as const;
 
 export const SERVICE_PAGE_HERO = {
   eyebrow: "Our Services",
-  heading: "Revenue intelligence and execution for modern B2B teams.",
+  heading: "Create, activate, accelerate, and execute revenue pipeline.",
   description:
-    "RevEngine-IQ helps companies recover revenue already sitting inside their CRM while also building new outbound pipeline — combining analysis, strategy, and hands-on delivery.",
+    "RevEngine-IQ provides Pipeline Creation, Pipeline Activation, Pipeline Acceleration, and Pipeline Execution services that help organizations generate qualified opportunities, accelerate sales cycles, and drive predictable revenue growth.",
 } as const;
 
 export const REVENUE_PROBLEM = {
   eyebrow: "The revenue problem",
   heading: "Most teams chase new demand before fixing what they already have.",
   description:
-    "Dormant opportunities, stalled deals, weak follow-up, and inaccurate forecasts quietly erode pipeline every quarter. RevEngine-IQ starts with revenue intelligence — then executes recovery, acceleration, and outbound generation where it matters most.",
+    "Dormant opportunities, stalled deals, weak follow-up, and inaccurate forecasts quietly erode pipeline every quarter. RevEngine-IQ starts with revenue intelligence, then creates, activates, accelerates, and executes pipeline where it matters most.",
 } as const;
 
 export const SERVICE_PORTFOLIO_INTRO = {
   heading: "Complete RevEngine-IQ service portfolio",
   subheading:
-    "From entry-level assessments and managed recovery programs to white-glove outbound and strategic revenue audits — built around your CRM and sales process.",
+    "From entry-level assessments and managed programs to core Pipeline Creation, Activation, Acceleration, and Execution, plus strategic revenue audits built around your CRM and sales process.",
 } as const;
 
 export const VALUE_PROPOSITION = {
-  eyebrow: "Two sides of RevEngine-IQ",
-  heading: "Recover Existing Revenue. Build New Pipeline.",
+  eyebrow: "RevEngine-IQ services",
+  heading: "We don't just book appointments. We create, activate, accelerate, and execute revenue pipeline.",
   description:
-    "We combine revenue intelligence, CRM analysis, pipeline recovery, lead generation, appointment setting, and hands-on execution.",
+    "RevEngine-IQ provides Pipeline Creation, Pipeline Activation, Pipeline Acceleration, and Pipeline Execution services that help organizations generate qualified opportunities, accelerate sales cycles, and drive predictable revenue growth.",
   sides: [
     {
-      id: "recover",
-      title: "Recover Existing Revenue",
+      id: "create-activate",
+      title: "Pipeline Creation & Activation",
       items: [
-        "Identify dormant opportunities",
-        "Find stalled deals",
-        "Improve CRM follow-up",
-        "Increase pipeline velocity",
-        "Reveal expansion and renewal opportunities",
+        "Pipeline Creation develops new sales opportunities through proactive prospect identification and engagement",
+        "Prospect list building, account research, and multi-channel outreach",
+        "Pipeline Activation transforms potential buyers into qualified sales opportunities",
+        "Qualification calls, discovery conversations, and meeting scheduling",
       ],
     },
     {
-      id: "build",
-      title: "Build New Revenue",
+      id: "accelerate-execute",
+      title: "Pipeline Acceleration & Execution",
       items: [
-        "B2B lead generation",
-        "Appointment setting",
-        "SDR-as-a-Service",
-        "Outbound pipeline development",
-        "Target account outreach",
+        "Pipeline Acceleration helps qualified opportunities advance more efficiently",
+        "Appointment setting, follow-up campaigns, and opportunity nurturing",
+        "Pipeline Execution delivers the people, processes, and activities that convert strategy into revenue",
+        "SDR execution, CRM management, and performance reporting",
       ],
     },
   ],
@@ -104,7 +102,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
     id: "entry-assessments",
     title: "Entry-Level Assessments",
     description:
-      "Assessment followed by an implementation roadmap — designed to reveal where revenue is leaking before you invest in more outreach.",
+      "Assessment followed by an implementation roadmap - designed to reveal where revenue is leaking before you invest in more outreach.",
     services: [
       {
         id: "hidden-pipeline-assessment",
@@ -128,7 +126,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
         id: "crm-revenue-audit",
         title: "CRM Revenue Optimization Audit™",
         description:
-          "Most CRM audits focus only on data quality. This engagement focuses on revenue quality — how leads, opportunities, activity, and forecasts support growth.",
+          "Most CRM audits focus only on data quality. This engagement focuses on revenue quality - how leads, opportunities, activity, and forecasts support growth.",
         label: "Pilot engagement",
         sections: [
           {
@@ -183,13 +181,13 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
     id: "managed-revenue-programs",
     title: "Managed Revenue Programs",
     description:
-      "Customized engagements that move from assessment into execution — reactivation, acceleration, and recovery with hands-on support.",
+      "Customized engagements that move from assessment into execution - reactivation, acceleration, and recovery with hands-on support.",
     services: [
       {
         id: "managed-revenue-recovery",
         title: "Managed Revenue Recovery Service",
         description:
-          "Instead of just auditing the pipeline, we do the recovery work — moving from diagnosis into prioritized execution.",
+          "Instead of just auditing the pipeline, we do the recovery work - moving from diagnosis into prioritized execution.",
         label: "Managed",
         services: [
           "CRM analysis",
@@ -226,7 +224,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
         id: "pipeline-acceleration",
         title: "Pipeline Acceleration Program™",
         description:
-          "A consulting-and-execution engagement for late-stage deals that have remained inactive or stalled for approximately 60–180 days.",
+          "Pipeline Acceleration is the process of increasing the speed, quality, and volume of qualified opportunities progressing through the sales cycle, helping opportunities move toward revenue faster.",
         label: "Customized engagement",
         audience: [
           "CROs",
@@ -236,19 +234,18 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
           "Founders with complex B2B sales cycles",
         ],
         services: [
-          "Opportunity review",
-          "Deal-risk analysis",
-          "Stakeholder mapping",
-          "Follow-up strategy",
-          "Executive outreach campaigns",
-          "Deal re-engagement",
-          "Messaging recommendations",
-          "Next-step planning",
+          "Appointment setting",
+          "Follow-up campaigns",
+          "Opportunity nurturing",
+          "Stakeholder engagement",
+          "Meeting coordination",
+          "Re-engagement campaigns",
         ],
-        quote: "We don't only generate pipeline. We help you convert existing pipeline faster.",
+        quote:
+          "Pipeline Acceleration helps qualified opportunities advance through the sales process more efficiently, increasing pipeline velocity and revenue potential.",
         supportingText:
-          "We do not promise that every stalled opportunity will close — outcomes depend on deal quality, timing, and client collaboration.",
-        cta: { label: "Accelerate Stalled Deals", href: "#contact" },
+          "Outcome: Shorter sales cycles and increased opportunity progression. Outcomes depend on deal quality, timing, and client collaboration.",
+        cta: { label: "Accelerate Pipeline", href: "#contact" },
       },
       {
         id: "revenue-recovery-program",
@@ -269,71 +266,93 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
     ],
   },
   {
-    id: "core-revenue-generation",
-    title: "Core Revenue Generation Services",
+    id: "core-pipeline-services",
+    title: "Core Pipeline Services",
     description:
-      "White-glove, managed outbound services that build net-new pipeline with senior oversight.",
+      "RevEngine-IQ's four core services: Pipeline Creation, Pipeline Activation, Pipeline Acceleration, and Pipeline Execution, focused on measurable revenue outcomes.",
     services: [
       {
-        id: "b2b-lead-generation",
-        title: "B2B Lead Generation",
+        id: "pipeline-creation",
+        title: "Pipeline Creation",
         description:
-          "Precision-targeted outbound designed to put qualified buyers — not tire-kickers — into your funnel.",
-        checklist: [
-          "Ideal customer profile development",
-          "Target-account research",
-          "Contact identification",
-          "List building",
-          "Outreach campaign support",
-          "Lead qualification",
+          "Pipeline Creation is the process of identifying, engaging, and generating net-new sales opportunities that do not currently exist in the client's pipeline.",
+        label: "Core service",
+        services: [
+          "Prospect list building",
+          "Account research",
+          "Cold calling",
+          "Email outreach",
+          "LinkedIn prospecting",
+          "Lead generation",
+          "First meetings booked",
         ],
-        cta: { label: "Build New Pipeline", href: "#contact" },
+        supportingText:
+          "Purpose: To create new opportunities from untapped markets, accounts, and prospects. Outcome: A new opportunity enters the sales pipeline.",
+        quote:
+          "Pipeline Creation is the development of new sales opportunities through proactive prospect identification and engagement.",
+        cta: { label: "Discuss Pipeline Creation", href: "#contact" },
       },
       {
-        id: "appointment-setting",
-        title: "Appointment Setting",
+        id: "pipeline-activation",
+        title: "Pipeline Activation",
         description:
-          "Human-led outreach and qualification that places relevant sales conversations on your team's calendar.",
-        checklist: [
-          "Prospect research",
-          "Outreach",
-          "Follow-ups",
-          "Qualification",
-          "Calendar booking",
-          "Meeting handoff",
+          "Pipeline Activation is the process of converting targeted prospects into active sales conversations that meet qualification standards and warrant engagement by the sales team.",
+        label: "Core service",
+        services: [
+          "Prospect engagement",
+          "Qualification calls",
+          "Discovery conversations",
+          "Needs identification",
+          "Interest validation",
+          "Meeting scheduling",
         ],
-        cta: { label: "Build New Pipeline", href: "#contact" },
+        supportingText:
+          "Purpose: To activate buying interest and turn prospects into qualified opportunities. Outcome: A prospect becomes an active sales opportunity.",
+        quote:
+          "Pipeline Activation transforms potential buyers into qualified sales opportunities through engagement, qualification, and meaningful sales conversations.",
+        cta: { label: "Discuss Pipeline Activation", href: "#contact" },
       },
       {
-        id: "sdr-as-a-service",
-        title: "SDR-as-a-Service",
+        id: "pipeline-acceleration-core",
+        title: "Pipeline Acceleration",
         description:
-          "Dedicated outbound support that operates as an extension of your revenue team — with CRM discipline and clear reporting.",
-        checklist: [
-          "Dedicated outbound support",
-          "Prospecting",
-          "CRM activity",
-          "Follow-up sequences",
-          "Qualification",
-          "Appointment scheduling",
-          "Reporting",
+          "Pipeline Acceleration is the process of increasing the speed, quality, and volume of qualified opportunities progressing through the sales cycle.",
+        label: "Core service",
+        services: [
+          "Appointment setting",
+          "Follow-up campaigns",
+          "Opportunity nurturing",
+          "Stakeholder engagement",
+          "Meeting coordination",
+          "Re-engagement campaigns",
         ],
-        cta: { label: "Build New Pipeline", href: "#contact" },
+        supportingText:
+          "Purpose: To move opportunities toward revenue faster. Outcome: Shorter sales cycles and increased opportunity progression.",
+        quote:
+          "Pipeline Acceleration helps qualified opportunities advance through the sales process more efficiently, increasing pipeline velocity and revenue potential.",
+        cta: { label: "Discuss Pipeline Acceleration", href: "#contact" },
       },
       {
-        id: "outbound-pipeline",
-        title: "Outbound Pipeline Development",
+        id: "pipeline-execution",
+        title: "Pipeline Execution",
         description:
-          "End-to-end outbound strategy and execution focused on a more consistent flow of qualified opportunities.",
-        checklist: [
-          "ICP and market targeting",
-          "Account selection",
-          "Messaging development",
-          "Multi-touch outreach",
-          "Opportunity creation",
-          "Pipeline reporting",
+          "Pipeline Execution is the coordinated implementation of the people, processes, technology, and activities necessary to consistently generate, activate, accelerate, and convert pipeline into revenue.",
+        label: "Core service",
+        services: [
+          "SDR execution",
+          "Prospecting campaigns",
+          "Qualification workflows",
+          "Appointment delivery",
+          "CRM management",
+          "Sales process adherence",
+          "Revenue operations alignment",
+          "Performance reporting",
         ],
-        cta: { label: "Build New Pipeline", href: "#contact" },
+        supportingText:
+          "Purpose: To ensure pipeline strategy produces measurable business outcomes. Outcome: Predictable pipeline generation and revenue growth.",
+        quote:
+          "Pipeline Execution is the disciplined delivery of sales and prospecting activities that transform pipeline strategy into measurable revenue results.",
+        cta: { label: "Discuss Pipeline Execution", href: "#contact" },
       },
     ],
   },
@@ -341,7 +360,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
     id: "strategic-revenue",
     title: "Strategic Revenue Services",
     description:
-      "Audits and assessments that strengthen execution, forecasting, process, and expansion — customized around your CRM and sales motion.",
+      "Audits and assessments that strengthen execution, forecasting, process, and expansion - customized around your CRM and sales motion.",
     services: [
       {
         id: "revenue-execution-assessment",
@@ -402,7 +421,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
         id: "account-expansion-audit",
         title: "Account Expansion Audit™",
         description:
-          "New revenue may already exist inside your current customer base — without depending entirely on new customer acquisition.",
+          "New revenue may already exist inside your current customer base - without depending entirely on new customer acquisition.",
         reviewAreas: [
           "Existing customer revenue",
           "Expansion opportunities",
@@ -437,7 +456,7 @@ export const AI_REVENUE_SECTION = {
   ],
   deliverable: "Revenue Recovery Blueprint™",
   supportingText:
-    "A prioritized 30-, 60-, and 90-day action plan covering immediate recovery opportunities, CRM improvements, follow-up priorities, pipeline acceleration actions, process recommendations, ownership and accountability, and managed-service opportunities. AI supports analysis, prioritization, research, segmentation, and operational efficiency where applicable — it does not automatically make decisions or guarantee revenue.",
+    "A prioritized 30-, 60-, and 90-day action plan covering immediate recovery opportunities, CRM improvements, follow-up priorities, pipeline acceleration actions, process recommendations, ownership and accountability, and managed-service opportunities. AI supports analysis, prioritization, research, segmentation, and operational efficiency where applicable - it does not automatically make decisions or guarantee revenue.",
   timeline: [
     { days: "30 Days", label: "Immediate recovery priorities" },
     { days: "60 Days", label: "Reactivate and accelerate" },
@@ -480,7 +499,7 @@ export const SERVICE_FAQS: FaqItem[] = [
   {
     question: "What is a revenue recovery audit?",
     answer:
-      "A revenue recovery audit examines your CRM and pipeline for dormant opportunities, stalled deals, follow-up gaps, aging leads, and forecast risk — then prioritizes where recoverable revenue may already exist.",
+      "A revenue recovery audit examines your CRM and pipeline for dormant opportunities, stalled deals, follow-up gaps, aging leads, and forecast risk - then prioritizes where recoverable revenue may already exist.",
   },
   {
     question: "How is this different from a normal CRM audit?",
@@ -490,12 +509,12 @@ export const SERVICE_FAQS: FaqItem[] = [
   {
     question: "Do you only provide recommendations?",
     answer:
-      "No. Assessments and audits deliver clear findings and roadmaps. Managed programs can also include hands-on execution — reactivation, outreach, meeting scheduling, and pipeline updates.",
+      "No. Assessments and audits deliver clear findings and roadmaps. Managed programs can also include hands-on execution - reactivation, outreach, meeting scheduling, and pipeline updates.",
   },
   {
     question: "Can RevEngine-IQ execute the recovery strategy?",
     answer:
-      "Yes. After an assessment, we can move into managed recovery, pipeline reactivation, acceleration, or outbound generation — customized around your CRM and sales process.",
+      "Yes. After an assessment, we can move into managed recovery, Pipeline Activation, Pipeline Acceleration, or Pipeline Execution, customized around your CRM and sales process.",
   },
   {
     question: "Which CRM systems can you work with?",
@@ -505,12 +524,12 @@ export const SERVICE_FAQS: FaqItem[] = [
   {
     question: "Is this service suitable for small sales teams?",
     answer:
-      "Yes. Smaller teams often benefit most from recovering existing pipeline and adding focused outbound support without building a large internal SDR function.",
+      "Yes. Smaller teams often benefit most from Pipeline Creation and Pipeline Execution support without building a large internal SDR function.",
   },
   {
     question: "What types of opportunities can be reactivated?",
     answer:
-      "Typical candidates include dormant leads, stalled late-stage deals, aging opportunities with missing next steps, and accounts that went quiet after earlier engagement — subject to data quality and historical context.",
+      "Typical candidates include dormant leads, stalled late-stage deals, aging opportunities with missing next steps, and accounts that went quiet after earlier engagement - subject to data quality and historical context.",
   },
   {
     question: "Do you guarantee recovered revenue?",
@@ -518,14 +537,14 @@ export const SERVICE_FAQS: FaqItem[] = [
       "No. Outcomes depend on pipeline quality, market conditions, offer strength, historical engagement, and client cooperation. We do not guarantee recovered revenue or closed deals.",
   },
   {
-    question: "How is pipeline acceleration different from lead generation?",
+    question: "How is Pipeline Acceleration different from Pipeline Creation?",
     answer:
-      "Lead generation creates net-new conversations. Pipeline acceleration focuses on late-stage or stalled opportunities already in your CRM — helping convert existing pipeline faster.",
+      "Pipeline Creation develops net-new sales opportunities that do not currently exist in the client's pipeline. Pipeline Acceleration increases the speed, quality, and volume of qualified opportunities already progressing through the sales cycle.",
   },
   {
-    question: "Can these services be combined with appointment setting?",
+    question: "Can these services be combined across Creation, Activation, Acceleration, and Execution?",
     answer:
-      "Yes. Many engagements combine recovery or acceleration with white-glove appointment setting and outbound pipeline development as part of a broader revenue program.",
+      "Yes. Many engagements combine Pipeline Creation, Pipeline Activation, Pipeline Acceleration, and Pipeline Execution as part of a broader revenue program focused on qualified opportunities and predictable growth.",
   },
 ];
 
@@ -535,16 +554,16 @@ export const SERVICE_NAV = [
   { label: "Revenue Recovery", href: "#revenue-recovery-program" },
   { label: "Pipeline Reactivation", href: "#pipeline-reactivation" },
   { label: "Pipeline Acceleration", href: "#pipeline-acceleration" },
-  { label: "B2B Lead Generation", href: "#b2b-lead-generation" },
-  { label: "Appointment Setting", href: "#appointment-setting" },
-  { label: "SDR-as-a-Service", href: "#sdr-as-a-service" },
+  { label: "Pipeline Creation", href: "#pipeline-creation" },
+  { label: "Pipeline Activation", href: "#pipeline-activation" },
+  { label: "Pipeline Execution", href: "#pipeline-execution" },
   { label: "Strategic Revenue Audits", href: "#strategic-revenue" },
 ] as const;
 
 export const CATEGORY_NAV = [
   { id: "entry-assessments", label: "Assessments" },
   { id: "managed-revenue-programs", label: "Managed Programs" },
-  { id: "core-revenue-generation", label: "Lead Generation" },
+  { id: "core-pipeline-services", label: "Core Pipeline" },
   { id: "strategic-revenue", label: "Strategic Audits" },
   { id: "revenue-ai", label: "Blueprint" },
   { id: "services-faq", label: "FAQ" },
@@ -553,7 +572,7 @@ export const CATEGORY_NAV = [
 export const PILOT_PROGRAMME = {
   heading: "Limited pilot engagements now available.",
   description:
-    "Selected revenue intelligence and recovery services are open as customized pilot engagements — assessment followed by an implementation roadmap, with optional managed execution.",
+    "Selected revenue intelligence and recovery services are open as customized pilot engagements - assessment followed by an implementation roadmap, with optional managed execution.",
   primaryCta: { label: "Book an Assessment", href: "#contact" },
   secondaryCta: { label: "Request a Revenue Audit", href: "#contact" },
 } as const;

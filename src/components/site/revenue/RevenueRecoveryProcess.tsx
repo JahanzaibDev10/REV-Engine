@@ -23,7 +23,7 @@ export function RevenueRecoveryProcess() {
           </h2>
           <p className="mt-5 text-[clamp(0.9375rem,2vw,1rem)] leading-relaxed text-brand-ink/70">
             A practical engagement path for CROs, VPs of Sales, founders, and Revenue Operations
-            leaders — built around your CRM and sales process.
+            leaders - built around your CRM and sales process.
           </p>
         </SectionReveal>
 

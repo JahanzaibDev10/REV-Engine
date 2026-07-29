@@ -18,7 +18,7 @@ export function SectionReveal({
   children: ReactNode;
   className?: string;
   delay?: number;
-  /** Skip scroll animation — content is visible immediately */
+  /** Skip scroll animation - content is visible immediately */
   instant?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);

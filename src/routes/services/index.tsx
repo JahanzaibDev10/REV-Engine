@@ -7,12 +7,12 @@ export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
       {
-        title: "Services — Revenue Recovery & Pipeline Improvement | RevEngine-IQ",
+        title: "Services - Revenue Recovery & Pipeline Improvement | RevEngine-IQ",
       },
       {
         name: "description",
         content:
-          "RevEngine-IQ services: Revenue & CRM audits, revenue recovery, sales process consulting, and pipeline acceleration — with clear packages and assessment CTAs.",
+          "RevEngine-IQ services: Revenue & CRM audits, revenue recovery, sales process consulting, and pipeline acceleration - with clear packages and assessment CTAs.",
       },
     ],
   }),

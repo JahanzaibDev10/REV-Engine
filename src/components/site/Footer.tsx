@@ -58,8 +58,9 @@ export function Footer() {
             <BrandLogo onDark variant="footer" />
           </Link>
           <p className="mt-6 text-[14px] leading-relaxed text-white/55 max-w-sm">
-            Revenue recovery and pipeline improvement — CRM audits, hands-on recovery, sales process
-            consulting, and acceleration for deals that have gone quiet.
+            We don't just book appointments. We create, activate, accelerate, and execute revenue
+            pipeline - helping organizations generate qualified opportunities and drive predictable
+            revenue growth.
           </p>
           <a
             href={SITE.linkedinCompany}
@@ -118,7 +119,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-x py-6 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-3 text-[12px] text-white/45">
-          <div>© {new Date().getFullYear()} RevEngine-IQ.com — All Rights Reserved.</div>
+          <div>© {new Date().getFullYear()} RevEngine-IQ.com - All Rights Reserved.</div>
           <div className="flex flex-wrap gap-4">
             {LEGAL.map((l) => (
               <Link key={l.to} to={l.to} className="hover:text-brand-orange transition-colors">
